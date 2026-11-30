@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-25T20:05:36.269Z",
+  "generated_at": "2026-11-30T20:06:47.190Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 99,
-    "commit_contributions_9mo": 8510,
-    "active_repositories": 15,
+    "total_commits": 98,
+    "commit_contributions_9mo": 8114,
+    "active_repositories": 14,
     "total_repositories": 100,
     "total_stars": 50,
     "tracking_status": "active"
@@ -12,15 +12,15 @@
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 4251
+      "commits": 4245
     },
     {
       "name": "failure-first",
-      "commits": 1608
+      "commits": 1457
     },
     {
       "name": "adrianwedd.com",
-      "commits": 1492
+      "commits": 1318
     },
     {
       "name": "afterwords",
@@ -31,16 +31,16 @@
       "commits": 134
     },
     {
-      "name": "ModelAtlas",
-      "commits": 89
-    },
-    {
       "name": "lunar_tools_prototypes",
       "commits": 86
     },
     {
       "name": "clawdcraft",
       "commits": 47
+    },
+    {
+      "name": "ModelAtlas",
+      "commits": 42
     },
     {
       "name": "ADHDo",
@@ -53,10 +53,6 @@
     {
       "name": "orbitr",
       "commits": 24
-    },
-    {
-      "name": "squishmallowdex",
-      "commits": 23
     },
     {
       "name": "cv",
@@ -75,15 +71,15 @@
       "commits": 12
     },
     {
+      "name": "squishmallowdex",
+      "commits": 12
+    },
+    {
       "name": "robotics-specs",
       "commits": 11
     },
     {
       "name": "factory-floor-site",
-      "commits": 9
-    },
-    {
-      "name": "book.adrianwedd.com",
       "commits": 9
     },
     {
@@ -109,32 +105,35 @@
     {
       "name": "before-the-words-existed",
       "commits": 3
+    },
+    {
+      "name": "book.adrianwedd.com",
+      "commits": 2
     }
   ],
   "commit_timeline": [
     {
-      "week": "2026-11-15",
+      "week": "2026-11-22",
       "repos": {
-        "status": 2,
-        "twitb-status": 3
+        "status": 15,
+        "failure-first": 2,
+        "twitb-status": 4,
+        "adrianwedd.com": 1
       }
     },
     {
-      "week": "2026-11-22",
+      "week": "2026-11-29",
       "repos": {
-        "failure-first": 2,
-        "status": 6,
-        "afterwords": 4,
-        "twitb-status": 4
+        "twitb-status": 1
       }
     }
   ],
   "languages": {
-    "JSON": 164123,
-    "JavaScript": 170304,
-    "Markdown": 810980,
+    "JSON": 164196,
+    "JavaScript": 170537,
+    "Markdown": 834693,
+    "TypeScript": 1671337,
     "Python": 3311400,
-    "TypeScript": 1671315,
     "HTML": 9094,
     "Astro": 1370,
     "Swift": 376,
@@ -143,12 +142,8 @@
   },
   "heatmap": [
     {
-      "date": "2026-02-22",
-      "count": 82
-    },
-    {
       "date": "2026-03-01",
-      "count": 1273
+      "count": 171
     },
     {
       "date": "2026-03-08",
@@ -300,7 +295,11 @@
     },
     {
       "date": "2026-11-22",
-      "count": 638
+      "count": 1127
+    },
+    {
+      "date": "2026-11-29",
+      "count": 174
     }
   ],
   "repositories": [
@@ -308,35 +307,42 @@
       "name": "failurefirst-status",
       "description": "Status page for failurefirst.org — powered by Upptime",
       "language": "JSON",
-      "last_push": "2026-11-25",
+      "last_push": "2026-11-30",
       "stars": 0
     },
     {
       "name": "adrianwedd",
       "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
       "language": "JavaScript",
-      "last_push": "2026-11-25",
+      "last_push": "2026-11-30",
       "stars": 0
     },
     {
       "name": "status",
       "description": "Status page and uptime monitoring for adrianwedd.com and related services",
       "language": "Markdown",
-      "last_push": "2026-11-25",
+      "last_push": "2026-11-30",
       "stars": 0
     },
     {
       "name": "twitb-status",
       "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
       "language": "Markdown",
-      "last_push": "2026-11-25",
+      "last_push": "2026-11-30",
+      "stars": 0
+    },
+    {
+      "name": "adrianwedd.com",
+      "description": "adrianwedd.com — living workshop",
+      "language": "TypeScript",
+      "last_push": "2026-11-26",
       "stars": 0
     },
     {
       "name": "cv",
       "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
       "language": "JavaScript",
-      "last_push": "2026-11-23",
+      "last_push": "2026-11-25",
       "stars": 4
     },
     {
@@ -345,13 +351,6 @@
       "language": "Python",
       "last_push": "2026-11-23",
       "stars": 2
-    },
-    {
-      "name": "adrianwedd.com",
-      "description": "adrianwedd.com — living workshop",
-      "language": "TypeScript",
-      "last_push": "2026-11-17",
-      "stars": 0
     },
     {
       "name": "TEL3SIS",
@@ -401,13 +400,6 @@
       "language": null,
       "last_push": "2026-11-02",
       "stars": 1
-    },
-    {
-      "name": "ADHDo",
-      "description": "🧠⚡ Neurodiversity-affirming AI assistant for ADHD executive function support. Features crisis detection, circuit breaker psychology, and local-first processing.",
-      "language": "Python",
-      "last_push": "2026-10-31",
-      "stars": 25
     }
   ]
 }
