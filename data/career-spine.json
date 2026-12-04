@@ -157,6 +157,13 @@
       "claim": "failurefirst.org adversarial AI evaluation practice: 277 distinct models tested and 409 catalogued attack techniques, with automated drift detection and formal evidence controls.",
       "qualification": "277 is ratified and is the only publishable model-count figure. 409 is marked publishable in the upstream manifest but remains operator-authorised pending Donna's editorial ratification. The 143,545 prompt-table-row count is a DB parity metric and must not be presented as a public corpus achievement.",
       "evidence": ["failure-first-embodied-ai/data/canonical_metrics.json: corpus.distinct_models and corpus.techniques, inspected 2026-12-04"],
+      "history": [
+        {
+          "values": ["257", "142068", "346"],
+          "valid_through": "2026-11",
+          "note": "Previously canonical public figures. They support frozen documents dated through November 2026, but must not be reused after the December 2026 reconciliation."
+        }
+      ],
       "last_verified": "2026-12-04",
       "notes": "Supersedes 257 models / 142,068 prompts / 346 techniques and earlier public snapshots. Refresh from the upstream machine-readable manifest, including consumer and ratification metadata."
     },
