@@ -25,10 +25,6 @@ const USER = 'adrianwedd';
 const LOOKBACK_DAYS = Number(process.env.LOOKBACK_DAYS) || 30;
 
 const TOKEN = process.env.GITHUB_TOKEN;
-if (!TOKEN) {
-  console.error('FATAL: GITHUB_TOKEN is required');
-  process.exit(1);
-}
 
 async function gh(url, accept = 'application/vnd.github+json') {
   const res = await fetch(url.startsWith('http') ? url : `https://api.github.com${url}`, {
@@ -38,13 +34,32 @@ async function gh(url, accept = 'application/vnd.github+json') {
   return res.json();
 }
 
-async function allPublicRepos() {
+async function allPublicRepos(fetchPage = (page) =>
+  gh(`/users/${USER}/repos?per_page=100&sort=pushed&page=${page}`)) {
   const repos = [];
   for (let page = 1; ; page++) {
-    const batch = await gh(`/users/${USER}/repos?per_page=100&sort=pushed&page=${page}`);
+    const batch = await fetchPage(page);
     repos.push(...batch);
     if (batch.length < 100) return repos;
   }
+}
+
+function publishableRepositories(repos, since) {
+  return repos
+    .filter((repo) => repo.private !== true && new Date(repo.pushed_at) >= since)
+    .map((repo) => ({
+      name: repo.name,
+      description: repo.description || '',
+      language: repo.language,
+      last_push: repo.pushed_at?.slice(0, 10),
+      stars: repo.stargazers_count,
+    }));
+}
+
+function projectEvidenceFingerprint(snapshot) {
+  return JSON.stringify((snapshot.repositories || [])
+    .map(({ name, description }) => ({ name, description: description || '' }))
+    .sort((a, b) => a.name.localeCompare(b.name)));
 }
 
 async function graphql(query, variables) {
@@ -63,6 +78,7 @@ function isoDay(d) {
 }
 
 async function main() {
+  if (!TOKEN) throw new Error('GITHUB_TOKEN is required');
   const now = new Date();
   const since = new Date(now.getTime() - LOOKBACK_DAYS * 86400e3);
 
@@ -125,7 +141,7 @@ async function main() {
   for (const r of repos) {
     if (r.language) languages[r.language] = (languages[r.language] || 0) + (r.size || 1);
   }
-  const activeRepos = repos.filter((r) => new Date(r.pushed_at) >= since);
+  const activeRepos = repos.filter((r) => r.private !== true && new Date(r.pushed_at) >= since);
 
   // 3. Commits authored in the lookback window (search API, cross-repo, real count).
   const search = await gh(
@@ -150,13 +166,7 @@ async function main() {
     commit_timeline,
     languages,
     heatmap,
-    repositories: activeRepos.map((r) => ({
-      name: r.name,
-      description: r.description || '',
-      language: r.language,
-      last_push: r.pushed_at?.slice(0, 10),
-      stars: r.stargazers_count,
-    })),
+    repositories: publishableRepositories(repos, since),
   };
 
   fs.writeFileSync(path.join(DATA_DIR, 'github-activity.json'), JSON.stringify(snapshot, null, 2) + '\n');
@@ -179,7 +189,19 @@ async function main() {
     `${active_days} active days, ${activeRepos.length} active repos, ${repos.length} total`);
 }
 
-main().catch((err) => {
-  console.error('FATAL:', err.message);
-  process.exit(1);
-});
+if (require.main === module) {
+  const fingerprintIndex = process.argv.indexOf('--fingerprint');
+  const action = fingerprintIndex >= 0
+    ? Promise.resolve().then(() => {
+        const input = process.argv[fingerprintIndex + 1];
+        if (!input) throw new Error('--fingerprint requires a JSON path');
+        process.stdout.write(projectEvidenceFingerprint(JSON.parse(fs.readFileSync(input, 'utf8'))));
+      })
+    : main();
+  action.catch((err) => {
+    console.error('FATAL:', err.message);
+    process.exit(1);
+  });
+}
+
+module.exports = { allPublicRepos, publishableRepositories, projectEvidenceFingerprint };

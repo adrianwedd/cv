@@ -59,8 +59,8 @@ jobs:
             # itself changes: a new/removed active project or a changed public
             # description. This is a discovery signal, never automatic claim
             # admission; the career spine remains the authority.
-            OLD_REPOS=$(jq -c '[.repositories[]? | {name, description}] | sort_by(.name)' "$OLD")
-            NEW_REPOS=$(jq -c '[.repositories[]? | {name, description}] | sort_by(.name)' "$NEW")
+            OLD_REPOS=$(node .github/scripts/activity-collector.js --fingerprint "$OLD")
+            NEW_REPOS=$(node .github/scripts/activity-collector.js --fingerprint "$NEW")
             if [ "$NEW_REPOS" != "$OLD_REPOS" ]; then
               MATERIAL=true; REASON="public project evidence changed"
             fi
