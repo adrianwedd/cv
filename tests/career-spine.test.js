@@ -79,5 +79,31 @@ assert(!nums.includes('143545'), 'DB parity prompt-row count is not presented as
 // any FFAI figure quoted in base-cv must match the spine's generation
 assert(!/18,?000\+|120\+ models|\b230 models\b|141,?691/.test(cvRaw), 'base-cv.json carries no superseded failurefirst figures');
 
+// ── 4. Environmental/scientific evidence boundaries ───────────
+const byId = Object.fromEntries(spine.claims.map(c => [c.id, c]));
+for (const id of [
+  'exp.geospatial-environmental-data',
+  'exp.sensor-telemetry-systems',
+  'exp.physical-measurement-analysis',
+  'exp.parquet-pyarrow-validation',
+  'exp.research-data-lifecycle',
+  'exp.marine-environmental-context',
+]) {
+  assert(Boolean(byId[id]), `environmental/scientific claim ${id} is present`);
+}
+assert(/27 Parquet shards/.test(byId['exp.parquet-pyarrow-validation'].claim),
+  'Parquet claim carries the locally acquired 27-shard scope');
+assert(/Do not attribute.*1,822-shard.*172 GB corpus/.test(
+  byId['exp.parquet-pyarrow-validation'].qualification),
+  'Parquet claim excludes the upstream 1,822-shard corpus');
+assert(/migration was not executed/.test(byId['exp.sensor-telemetry-systems'].qualification),
+  'Enviro Grow MQTT migration remains staged, not deployed');
+assert(/does not establish oceanographic credentials/.test(
+  byId['exp.marine-environmental-context'].qualification),
+  'marine context does not become oceanographic credentials');
+assert(/32 LIST services and 970 feature layers.*117-row registry/.test(
+  byId['exp.geospatial-environmental-data'].qualification),
+  'geospatial discovery and curated-registry scopes remain distinct');
+
 console.log(`\n${passes} passed, ${failures} failed\n`);
 process.exit(failures ? 1 : 0);

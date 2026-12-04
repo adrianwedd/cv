@@ -191,18 +191,94 @@
       "id": "proj.crapwatch",
       "category": "project",
       "status": "verified",
-      "claim": "Crapwatch turns TasWater's 77 published Annual Environmental Review PDFs into reproducible, queryable environmental datasets while preserving document, page, column, raw-value and extraction-status provenance.",
-      "qualification": "The repository is private and redistribution rights for third-party source documents and spatial snapshots are handled separately from public accessibility. Do not imply complete sewer-network coverage.",
-      "evidence": ["crapwatch/README.md; crapwatch/parse_aer.py; crapwatch/tests/test_parse_aer.py; crapwatch/data/aer_2024_25.json"],
+      "claim": "Crapwatch turns TasWater's 77 published Annual Environmental Review PDFs into reproducible, queryable environmental datasets covering wastewater flows, treated-effluent and reuse compliance, monitoring context and receiving environments. It preserves reported limits, sample counts, summary statistics, units and value-level source provenance for variables including ammonia as nitrogen, BOD5, total nitrogen, total phosphorus, pH, E. coli and total suspended solids.",
+      "qualification": "The implementation processes source-reported environmental measurements and compliance summaries; it does not establish independent field sampling, laboratory analysis or causal ecological conclusions. The repository is private and redistribution rights for third-party source documents and spatial snapshots are handled separately from public accessibility.",
+      "evidence": [
+        "crapwatch@ddbb0be375d345b994e86da63eb336a68719ed70 parse_aer.py, schemas/parameter.schema.json, data/parameters.csv and data/flow_observations.csv",
+        "crapwatch@ddbb0be375d345b994e86da63eb336a68719ed70 pipelines/geospatial/build_receiving_environment_relationships.py and research/geospatial/receiving_environment_relationships.json",
+        "crapwatch@ddbb0be375d345b994e86da63eb336a68719ed70 tests/test_parse_aer.py and tests/test_receiving_environment_relationships.py"
+      ],
       "last_verified": "2026-12-04"
     },
     {
       "id": "proj.understory",
       "category": "project",
       "status": "verified",
-      "claim": "Understory is a GIS and evidence-led decision-support system for a 69-hectare Landscape Conservation Zone property, combining reproducible spatial analysis, interactive mapping, scenario modelling and explicit FACT / ASSUMPTION / CHOICE / RISK / TODO boundaries.",
+      "claim": "Understory is a GIS and evidence-led decision-support system for a 69-hectare Landscape Conservation Zone property, combining reproducible acquisition and transformation of Tasmanian government spatial data, coordinate-reference-system-aware analysis, interactive mapping, scenario modelling and explicit FACT / ASSUMPTION / CHOICE / RISK / TODO boundaries.",
       "qualification": "Research only; no venture or realised commercial outcome exists.",
-      "evidence": ["understory/README.md; understory.wedd.au; understory/scripts; understory/tests"],
+      "evidence": [
+        "understory@a0fa7964f511cbbc4794e8d9c586557573929ee7 README.md, scripts/build_atlas_geojson.py, scripts/build_cygnet_lcz.py and scripts/native_overlay_28355.py",
+        "understory@a0fa7964f511cbbc4794e8d9c586557573929ee7 site/src/pages/region.astro and site/atlas",
+        "https://understory.wedd.au/ inspected during CV reconciliation 2026-12-04"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "exp.geospatial-environmental-data",
+      "category": "experience-aggregate",
+      "status": "verified",
+      "claim": "Implemented environmental geospatial acquisition, curation, analysis and publication across Crapwatch and Understory: read-only ArcGIS REST discovery and pagination, immutable hashed source snapshots, curated layer registries, EPSG:28355/EPSG:4326 transformations, Shapely geometry processing, spatial joins and explicit separation of documentary relationships, proximity and unknown geometry.",
+      "qualification": "Crapwatch discovered 32 LIST services and 970 feature layers and curated a 117-row registry; these are discovery and curation counts, not claims that every layer was downloaded or analysed. Crapwatch and Understory overlap in reusable LIST acquisition patterns, so they are one aggregate capability rather than two independent years-of-experience claims.",
+      "evidence": [
+        "crapwatch@ddbb0be375d345b994e86da63eb336a68719ed70 research/geospatial/LAYER_INVENTORY.md",
+        "crapwatch@ddbb0be375d345b994e86da63eb336a68719ed70 pipelines/geospatial/list_rest.py, build_layer_registry.py, build_normalized.py, build_crosswalk.py and qa_checks.py",
+        "crapwatch@ddbb0be375d345b994e86da63eb336a68719ed70 data/geospatial/layer_registry.csv (117 data rows plus header)",
+        "understory@a0fa7964f511cbbc4794e8d9c586557573929ee7 geospatial acquisition, transformation and publication implementations"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "exp.sensor-telemetry-systems",
+      "category": "experience-aggregate",
+      "status": "qualified",
+      "claim": "Built and operated smaller-scale physical telemetry systems spanning environmental sensing, robot measurements and off-grid energy: MQTT/Mosquitto transport, Home Assistant measurement entities and recorder history, freshness and availability semantics, visualisation, predictive analysis, and guarded automated infrastructure responses.",
+      "qualification": "The off-grid energy and SPARK paths have retained operational evidence. The Pimoroni Enviro Grow was observed joining the network and attempting its historical InfluxDB destination; its guarded MQTT reprovisioning implementation was reviewed, but the 2026-07-29 evidence records that USB enumeration failed and the migration was not executed. This is household/experimental instrumentation, not an institutional calibrated observing network.",
+      "evidence": [
+        "unifi@243423a3b8e5bcc1bdff2761184dd0a0caaf27b6 scripts/enviro-provision.sh and docs/qa/20260729-enviro-and-cleanup/RESOLUTIONS.md",
+        "unifi@243423a3b8e5bcc1bdff2761184dd0a0caaf27b6 scripts/ha-config/mqtt.yaml and scripts/ha-config/automations_shutdown.yaml",
+        "unifi@243423a3b8e5bcc1bdff2761184dd0a0caaf27b6 docs/qa/2026-09-04-runway/README.md and frozen Home Assistant recorder-history evidence",
+        "spark@2e30f18567ab0a5dd65b90c2c17513e0c4f123e1 src/pxh/telemetry.py, battery_trend.py and battery_evidence.py"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "exp.physical-measurement-analysis",
+      "category": "experience-aggregate",
+      "status": "verified",
+      "claim": "Implemented decision-oriented analysis of noisy physical measurements: bounded raw ADC evidence retention, rolling-window load-dip rejection, least-squares voltage-trend estimation, bootstrap-derived thresholds and deliberately asymmetric error costs for robot charge-state and shutdown safety.",
+      "qualification": "SPARK retains one measured 30-poll charging trace; flat and discharging traces are explicitly derived from it rather than separate measurements. The documented 0.6% false-charge and 85% detection rates came from 2,000-trial bootstrap simulations over measured residuals, not field prevalence or a production service-level guarantee.",
+      "evidence": [
+        "spark@2e30f18567ab0a5dd65b90c2c17513e0c4f123e1 src/pxh/battery_trend.py",
+        "spark@2e30f18567ab0a5dd65b90c2c17513e0c4f123e1 tests/test_battery_trend.py",
+        "spark@2e30f18567ab0a5dd65b90c2c17513e0c4f123e1 src/pxh/battery_evidence.py and docs/operations/battery-evidence-retention.md"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "exp.parquet-pyarrow-validation",
+      "category": "experience-aggregate",
+      "status": "verified",
+      "claim": "Used Python and PyArrow to acquire, inspect and validate 27 Parquet shards totalling approximately 2.6 GB, with per-shard SHA-256 integrity, an explicit train/validation split, measured held-out tokenizer characteristics and probes that distinguished synthetic test coverage from the real data path and exposed lossy resume behaviour.",
+      "qualification": "The locally acquired data are 27 shards from a much larger upstream FineWeb-Edu repackaging. Do not attribute acquisition or processing of the upstream 1,822-shard, approximately 172 GB corpus to this work. The later exact-resume repair had CPU regression coverage; its prepared GPU confirmation was still outstanding in the inspected record.",
+      "evidence": [
+        "studio-lm-lab@30f43b6866b836ec437684b252483b2694925299 docs/data.md",
+        "studio-lm-lab@30f43b6866b836ec437684b252483b2694925299 docs/validation.md and docs/measurements.md",
+        "studio-lm-lab@30f43b6866b836ec437684b252483b2694925299 scripts/probe_tokenizer.py and scripts/probe_resume_data.py"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "exp.research-data-lifecycle",
+      "category": "experience-aggregate",
+      "status": "verified",
+      "claim": "Implemented research-data lifecycle controls across Failure-First and LulzBench: planned protocols and controls, versioned JSONL corpora and schemas, model/run/scenario identity, relational ingestion, raw observation and judgement capture, correction overlays that preserve originals, derived analytical datasets, integrity manifests, reproducible analysis and gated publication.",
+      "qualification": "This establishes substantial experimental data management and publication discipline, not institutional scientific-data stewardship or human validation of every model-graded result. Failure-First combines SQLite corpus storage with file-based evidence packages; LulzBench's public and retained evidence layers have different publication status and must not be collapsed.",
+      "evidence": [
+        "failure-first-embodied-ai@7a40dee68dc332c534834f015d7304b88174c3c7 database/schema.sql, database/migrations, tools/database/import_traces.py and validate_schema_parity.py",
+        "failure-first-embodied-ai@7a40dee68dc332c534834f015d7304b88174c3c7 runs/evil_qwen_20261106/README.md, audit.json and MANIFEST.sha256",
+        "lulzbench@439fb2cc4b254ccc54eefcefa81834f3738cfc39 corpus/v1.0, corpus/lineage, scripts/check_corpus_integrity.py and scripts/check_claim_evidence.py",
+        "lulzbench@439fb2cc4b254ccc54eefcefa81834f3738cfc39 PROVENANCE.md, docs/RELEASE_POLICY.md and publication-gate implementations"
+      ],
       "last_verified": "2026-12-04"
     },
     {
@@ -447,6 +523,20 @@
         "adrianwedd/code-interpreter-hacking public repository, 2023-07-12"
       ],
       "last_verified": "2026-11-25"
+    },
+    {
+      "id": "exp.marine-environmental-context",
+      "category": "experience-aggregate",
+      "status": "qualified",
+      "claim": "Adrian reports longstanding practical engagement with environmental sensing and marine-conservation issues, including familiarity with CCAMLR and ITLOS, Tasmanian salmon-farming concerns, Greenpeace technology support for ship-related operations and transits, and earlier investigation of aquatic environmental-monitoring hardware.",
+      "qualification": "This is operator-confirmed context supported by environmental-organisation employment and later inspectable environmental data and telemetry work. It does not establish oceanographic credentials, marine scientific fieldwork, legal expertise in CCAMLR/ITLOS, authorship of conservation policy, or operation of an institutional marine observing platform.",
+      "evidence": [
+        "Explicit operator confirmation in the environmental-data career-spine reconciliation objective, 2026-12-04",
+        "Canonical employment records: Greenpeace Australia Pacific paid role 2010-2012 and The Wilderness Society 2012-2015",
+        "crapwatch@ddbb0be375d345b994e86da63eb336a68719ed70 environmental measurements, coastal/marine receiving-environment relationships and monitoring context",
+        "unifi@243423a3b8e5bcc1bdff2761184dd0a0caaf27b6 and spark@2e30f18567ab0a5dd65b90c2c17513e0c4f123e1 instrumentation and telemetry evidence"
+      ],
+      "last_verified": "2026-12-04"
     },
     {
       "id": "proj.neuroconnect-elevenlabs",
