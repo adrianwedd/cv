@@ -838,7 +838,7 @@ Disallow: /data/
         // Competencies
         html = html.replace(
             '{{COMPETENCIES}}',
-            'AI Safety &amp; Evaluation | Frontier AI Models | Risk Assessment | Policy Translation'
+            'Systems Investigation | Evidence &amp; Data Engineering | AI-Native Engineering | Creative Technology'
         );
 
         // Experience — first 3 entries
@@ -860,8 +860,11 @@ Disallow: /data/
         }
         html = html.replace('{{EXPERIENCE}}', expHtml);
 
-        // Projects — first 3
-        const projects = (this.cvData.projects || []).slice(0, 3);
+        // Projects — explicitly curated for the general two-page document.
+        // Array order alone previously made the short CV a stale-project lottery.
+        const projectPool = this.cvData.projects || [];
+        const featuredProjects = projectPool.filter((project) => project.featured_short === true);
+        const projects = (featuredProjects.length > 0 ? featuredProjects : projectPool).slice(0, 4);
         let projHtml = '';
         for (const proj of projects) {
             const desc = this.truncateToSentence(proj.description || '', 1);

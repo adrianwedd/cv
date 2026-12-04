@@ -72,9 +72,10 @@ assert(freelance && /^Jan 2025/.test(freelance.period), 'Freelance period matche
 
 const ffai = spine.claims.find(c => c.id === 'proj.ffai.metrics');
 const nums = (ffai.claim.match(/[\d,]+/g) || []).map(n => n.replace(/,/g, ''));
-for (const n of ['257', '142068', '346']) {
+for (const n of ['277', '409']) {
   assert(nums.includes(n), `proj.ffai.metrics carries canonical figure ${n}`);
 }
+assert(!nums.includes('143545'), 'DB parity prompt-row count is not presented as a public achievement');
 // any FFAI figure quoted in base-cv must match the spine's generation
 assert(!/18,?000\+|120\+ models|\b230 models\b|141,?691/.test(cvRaw), 'base-cv.json carries no superseded failurefirst figures');
 

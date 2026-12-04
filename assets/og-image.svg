@@ -26,7 +26,7 @@
   <text x="80" y="260" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="600" fill="#e9eef6" letter-spacing="-0.02em">Adrian Wedd</text>
 
   <!-- Title -->
-  <text x="80" y="310" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="400" fill="#8ac7d9" letter-spacing="0.01em">AI Safety Researcher &amp; Developer</text>
+  <text x="80" y="310" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="400" fill="#8ac7d9" letter-spacing="0.01em">AI Researcher · Systems Architect · Creative Technologist</text>
 
   <!-- Tagline -->
   <text x="80" y="370" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="400" fill="#a8b3c2" letter-spacing="0.01em">Red-teaming · LLM evaluation · Agentic AI · Adversarial testing</text>

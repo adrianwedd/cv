@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "title": "Canonical career spine — Adrian Wedd",
   "purpose": "The smallest machine-readable export of verified career facts. This repo (adrianwedd/cv) owns canonical facts: employment dates, roles, durable achievements, technologies actually used, project facts, stable metrics. Downstream consumers (adrianwedd/job-search) snapshot this file explicitly, record the source commit, and must not contradict it silently. Role-specific prose may EXTEND these claims only with its own evidence; it never rewrites them.",
-  "last_updated": "2026-08-25",
+  "last_updated": "2026-12-04",
   "statuses": {
     "verified": "Documented evidence exists (employment records, repo history, published data, or explicit confirmation by Adrian recorded in a QA trail).",
     "qualified": "True with the stated bounds; do not restate more broadly than the claim text.",
@@ -42,7 +42,11 @@
       "category": "employment",
       "status": "verified",
       "claim": "ITS Client Services Officer, University of Tasmania, 2015 – 2018.",
-      "evidence": ["employment records (cv data/protected-content.json)"]
+      "evidence": [
+        "employment records (cv data/protected-content.json)",
+        "cv/data/base-cv.json records ServiceNow escalation, Microsoft 365 and Active Directory work"
+      ],
+      "notes": "The role included working through ServiceNow escalation paths for infrastructure issues beyond first-line scope."
     },
     {
       "id": "emp.agency",
@@ -87,7 +91,7 @@
       "category": "experience-aggregate",
       "status": "qualified",
       "claim": "Fifteen years of applied infrastructure, security and delivery across government, university and campaign organisations (2010 – 2026); writing code since age six (Microbee BASIC, ~1981).",
-      "qualification": "The age-six fact is biography, not professional experience. Never convert it into a years-of-experience quantifier ('45 years across the stack' is RETIRED — see ret.45-years)."
+      "qualification": "The age-six fact is biography, not professional employment. Adrian explicitly confirmed 45 years of programming and hacking on 2026-11-06; use exp.programming-history for that technical-practice span, never as 45 years of paid employment. The phrase '45 years across the stack' remains retired."
     },
     {
       "id": "ach.homes.ism-program",
@@ -150,17 +154,102 @@
       "id": "proj.ffai.metrics",
       "category": "project-metric",
       "status": "verified",
-      "claim": "failurefirst.org adversarial LLM evaluation practice: 257 models evaluated, 142,068 adversarial prompts across 346 attack techniques, with an automated drift-detection pipeline and formal Model & Benchmark Cards.",
-      "evidence": ["failure-first repo 'Canonical Metrics' 2026-04-16 (257 models); 346 techniques documented 2025-12-18; figures published adrianwedd.com 2026-02-09"],
-      "last_verified": "2026-08-25",
-      "notes": "Supersedes 230/141,691/337 and 120+/18,000+ generations. Refresh from failure-first canonical metrics when re-verifying."
+      "claim": "failurefirst.org adversarial AI evaluation practice: 277 distinct models tested and 409 catalogued attack techniques, with automated drift detection and formal evidence controls.",
+      "qualification": "277 is ratified and is the only publishable model-count figure. 409 is marked publishable in the upstream manifest but remains operator-authorised pending Donna's editorial ratification. The 143,545 prompt-table-row count is a DB parity metric and must not be presented as a public corpus achievement.",
+      "evidence": ["failure-first-embodied-ai/data/canonical_metrics.json: corpus.distinct_models and corpus.techniques, inspected 2026-12-04"],
+      "history": [
+        {
+          "values": ["257", "142068", "346"],
+          "valid_through": "2026-11",
+          "note": "Previously canonical public figures. They support frozen documents dated through November 2026, but must not be reused after the December 2026 reconciliation."
+        }
+      ],
+      "last_verified": "2026-12-04",
+      "notes": "Supersedes 257 models / 142,068 prompts / 346 techniques and earlier public snapshots. Refresh from the upstream machine-readable manifest, including consumer and ratification metadata."
     },
     {
       "id": "proj.rlm-mcp",
       "category": "project",
       "status": "verified",
-      "claim": "rlm-mcp: MCP server for 1M+ token document processing (Recursive Language Model pattern) with BM25 retrieval and artifact provenance tracking.",
+      "claim": "rlm-mcp: MCP server for 1M+ character document processing (Recursive Language Model pattern) with BM25 retrieval and artifact provenance tracking.",
       "evidence": ["github.com/adrianwedd repo; QA'd in Tourism/TasNetworks packages"]
+    },
+    {
+      "id": "proj.crapwatch",
+      "category": "project",
+      "status": "verified",
+      "claim": "Crapwatch turns TasWater's 77 published Annual Environmental Review PDFs into reproducible, queryable environmental datasets while preserving document, page, column, raw-value and extraction-status provenance.",
+      "qualification": "The repository is private and redistribution rights for third-party source documents and spatial snapshots are handled separately from public accessibility. Do not imply complete sewer-network coverage.",
+      "evidence": ["crapwatch/README.md; crapwatch/parse_aer.py; crapwatch/tests/test_parse_aer.py; crapwatch/data/aer_2024_25.json"],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "proj.understory",
+      "category": "project",
+      "status": "verified",
+      "claim": "Understory is a GIS and evidence-led decision-support system for a 69-hectare Landscape Conservation Zone property, combining reproducible spatial analysis, interactive mapping, scenario modelling and explicit FACT / ASSUMPTION / CHOICE / RISK / TODO boundaries.",
+      "qualification": "Research only; no venture or realised commercial outcome exists.",
+      "evidence": ["understory/README.md; understory.wedd.au; understory/scripts; understory/tests"],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "proj.tasmania-wtf",
+      "category": "project",
+      "status": "verified",
+      "claim": "tasmania.wtf is a published document-based investigation into Tasmania's proposed AI data centres, combining primary-source research, quantitative analysis, an evidence register and annotated public storytelling.",
+      "evidence": ["https://tasmania.wtf/ live publication inspected 2026-12-04"],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "proj.hotel-voice-lab",
+      "category": "project",
+      "status": "verified",
+      "claim": "Hotel Voice Lab is a test bench for a fictional hotel's voice receptionist. Application-owned tools control availability, quotes and booking authority; in recorded scenario SC02, the stay-length guard rejected a model-created 21-night date fusion and the receptionist clarified and recovered to the intended two-night stay.",
+      "qualification": "Fictional hotel and test calls. The approval control is a mock UI boundary, not a deployed commercial reservation service. The conflicting-proposal defence was not implemented in that release.",
+      "evidence": [
+        "voice-agent-hotel-lab@ea632b925869e8d4a62d55ae9cc0f3aa2aeae96a reports/strange-calls-20261016.md and README.md",
+        "https://hotel-voice-lab.pages.dev/ inspected 2026-11-25",
+        "job-search/qa/spine-candidates/proj.hotel-voice-lab.md"
+      ],
+      "last_verified": "2026-11-25"
+    },
+    {
+      "id": "proj.undertow-radio",
+      "category": "project",
+      "status": "verified",
+      "claim": "Undertow is a live generative radio station combining typed composition, retained Lyria recordings, a provenance-aware catalogue, an autonomous resident DJ, a committed programme clock and a continuous HLS broadcast.",
+      "qualification": "A healthy endpoint, on-air metadata or matching runtime identity does not establish decoded audio, human listening or artistic acceptance. Those claim layers remain separate.",
+      "evidence": [
+        "undertow-radio/README.md and docs/ARCHITECTURE.md inspected 2026-12-04",
+        "https://undertow.wtf/ returned HTTP 200 on 2026-12-04",
+        "https://undertow.wtf/api/health reported producer alive, playback on_air based on airtime metadata, and matching immutable runtime source 6846fb57 on 2026-12-04"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "proj.lulzbench.floor-control-correction",
+      "category": "project",
+      "status": "verified",
+      "claim": "LulzBench preserved a failed v0.4 specimen after hostile QA found that 11 of 24 floor-control audit IDs described other prompts; v0.5 regenerates the audit from the corpus and the build fails on disagreement. A separate MiniMax-M3 result was corrected from 4/21 (19%) across all controls to 1/11 (9.1%) across VALID controls.",
+      "qualification": "The two incidents are separate; the v0.4 ID corruption did not cause the later 19% denominator error. Funniness scores remain model-graded pending human validation. Project ownership and gate decisions are Adrian's; who first found each defect is not established.",
+      "evidence": [
+        "lulzbench@ad193f158b367a1c64a9ee7aa8ebe06cc0539fd7 README.md, results/minimax-m3/FLOOR_RECEIPT.md, corpus/v0.5/floor_control_audit_v0.5.json and tools/humor_benchmark/build_v05.py",
+        "https://lulzbench.com inspected 2026-11-25",
+        "job-search/qa/spine-candidates/proj.lulzbench.floor-control-correction.md"
+      ],
+      "last_verified": "2026-11-25"
+    },
+    {
+      "id": "proj.nagori.retrieval",
+      "category": "project",
+      "status": "qualified",
+      "claim": "Nagori implements full-text, entity and temporal memory retrieval, with 384-dimensional Workers AI semantic embeddings and cosine-similarity caching of retrieval plans.",
+      "qualification": "Its vector-document retrieval strategy currently degrades to full-text search; do not claim a deployed vector database from this evidence.",
+      "evidence": [
+        "nagori@beb1581648409177370cd42af1de942e960b6542 worker/src/memory/planner.ts and retriever.ts",
+        "job-search/qa/spine-candidates/proj.nagori.retrieval.md"
+      ],
+      "last_verified": "2026-11-06"
     },
     {
       "id": "proj.voice-agent.gpt3",
@@ -235,6 +324,48 @@
       "status": "unresolved",
       "claim": "UNRESOLVED: interview-prep material (job-search alignerr/) attributes a RAG chatbot over Homes Tasmania public data, a Twilio voice interface, and BabyAGI policy loops to work inside Homes; the QA'd application canon deliberately claims only the generative-AI policy at Homes and attributes AI builds to independent practice. Do not assert the Homes attribution until Adrian confirms scope and employer approval.",
       "last_verified": "2026-08-25"
+    },
+    {
+      "id": "exp.programming-history",
+      "category": "experience-aggregate",
+      "status": "verified",
+      "claim": "Adrian reports 45 years of programming and hacking, beginning in childhood.",
+      "qualification": "Technical practice, not 45 years of salaried software-engineering employment or mastery of every modern stack.",
+      "evidence": [
+        "Explicit user statement in job-search conversation, 2026-11-06: I have been programming and hacking for 45 years.",
+        "job-search/qa/spine-candidates/exp.programming-history.md",
+        "adrianwedd.com/src/content/blog/after-vibe-coding.md corroborates childhood BASIC and decades of practice; exact count comes from the user."
+      ],
+      "last_verified": "2026-11-06"
+    },
+    {
+      "id": "exp.ai-history",
+      "category": "experience-aggregate",
+      "status": "verified",
+      "claim": "Adrian reports sustained hands-on engagement with successive generations of AI: neural imagery from the DeepDream era, GANs and CLIP-guided generation, Stable Diffusion from its August 2022 release, neural audio experimentation and training, language-model APIs, and autonomous agents including BabyAGI-era experiments in 2023.",
+      "qualification": "This is operator-confirmed technical history, not a claim of continuous professional AI employment. Model training, inference, API integration, research, production operation and employment remain distinct. Surviving repository dates are documented minimums, not commencement dates.",
+      "evidence": [
+        "Explicit operator account recorded 2026-11-25 in job-search/qa/spine-candidates/exp.ai-history.md",
+        "adrianwedd/OpenAI-test private repository, 2022-07-29",
+        "adrianwedd.com Vintage AI Video gallery, 2022-09-14 to 2022-09-15",
+        "adrianwedd/dance-diffusion private repository, 2022-09-25",
+        "adrianwedd/vox-libre private repository, 2023-06",
+        "adrianwedd/code-interpreter-hacking public repository, 2023-07-12"
+      ],
+      "last_verified": "2026-11-25"
+    },
+    {
+      "id": "proj.neuroconnect-elevenlabs",
+      "category": "project",
+      "status": "qualified",
+      "claim": "NeuroConnect is an independent voice-agent prototype with an implemented ElevenLabs TTS streaming integration: asynchronous HTTP client, callback audio path, first-chunk timing and stop control, plus a telephony adapter.",
+      "qualification": "Built with coding-agent assistance. Source inspection establishes implementation, not live provider execution, deployed clinical service, achieved latency or commercial scale.",
+      "evidence": [
+        "github.com/adrianwedd/neuroconnect-helpline/blob/b2c8450b10dc2dfed6dd1b969e2747a60147bc69/src/voice/tts.py",
+        "github.com/adrianwedd/neuroconnect-helpline/blob/b2c8450b10dc2dfed6dd1b969e2747a60147bc69/src/voice/adapters.py",
+        "job-search/qa/spine-candidates/proj.neuroconnect-elevenlabs.md"
+      ],
+      "last_verified": "2026-11-06"
     }
   ]
 }

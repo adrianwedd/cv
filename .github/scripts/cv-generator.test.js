@@ -73,4 +73,17 @@ suite('CVGenerator', () => {
         assert(html.includes('Test User'), 'HTML should include the name');
         assert(html.includes('Test Title'), 'HTML should include the title');
     });
+
+    test('buildATSHTML uses explicit short-CV project curation', async () => {
+        mockFs();
+        const generator = new CVGenerator();
+        await generator.loadDataSources();
+        generator.cvData.projects = [
+            { name: 'Stale First', description: 'Array order must not select this.' },
+            { name: 'Curated Evidence', description: 'Material evidence.', featured_short: true }
+        ];
+        const html = await generator.buildATSHTML();
+        assert(html.includes('Curated Evidence'));
+        assert(!html.includes('Stale First'));
+    });
 });
