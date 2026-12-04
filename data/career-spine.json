@@ -240,6 +240,49 @@
       "last_verified": "2026-12-04"
     },
     {
+      "id": "proj.undertow-relational-data",
+      "category": "project",
+      "status": "verified",
+      "claim": "Undertow implements substantial operational relational-data engineering in SQLite: transactional concurrent state, foreign-key relationships, idempotent dispatch, append-only event histories, JSON expression and partial indexes, controlled schema evolution, query-plan checks and consistent read-only database snapshots.",
+      "qualification": "This establishes application-level relational database engineering, not PostgreSQL operation, database-administrator tenure, or a measured claim about production database size or throughput. Source declarations do not by themselves establish the current live row count or workload.",
+      "evidence": [
+        "github.com/adrianwedd/undertow-radio/blob/main/station/store.py",
+        "github.com/adrianwedd/undertow-radio/blob/main/station/musical_graph.py",
+        "github.com/adrianwedd/undertow-radio/blob/main/station/rt_ledger.py",
+        "github.com/adrianwedd/undertow-radio/blob/main/tools/index_broadcast_lookup.py",
+        "github.com/adrianwedd/undertow-radio/blob/main/tools/snapshot_database.py"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "exp.notebook-workflows",
+      "category": "experience-aggregate",
+      "status": "qualified",
+      "claim": "Developed substantive Jupyter and Google Colab workflows for dataset acquisition, transformation, sharding and validation; GPU speech-synthesis model comparison; and multi-stage video restoration, transcription and visual comparison. The VERITAS Kaggle-ingestion notebook is structured as a step-by-step data-ingestion tutorial.",
+      "qualification": "The four inspected committed notebooks are project-specific rather than generic upstream examples, but retain no cell execution outputs. Source inspection therefore establishes notebook implementation, parameters and presentation logic, not successful execution of every cell. The Afterwords notebooks added in 2026 explicitly credit coding-agent assistance. Pre-ChatGPT Colab use is operator-confirmed but surviving authored notebook artefacts from that period have not been recovered.",
+      "evidence": [
+        "github.com/adrianwedd/VERITAS/blob/main/kaggle_ingestion.ipynb; commits 57aa825b0ae5964590086ad5a76b64c8c9b3ec82 and d475783921850b654c53c7cddf0e110d2477d8d4, 2025-07-20",
+        "github.com/adrianwedd/afterwords/blob/main/colab/afterwords_comparison.ipynb; commit 276662737c7693068e826096a70d8fb928a78274, 2026-04-30",
+        "github.com/adrianwedd/afterwords/blob/main/colab/llasa-8b.ipynb; commit 276662737c7693068e826096a70d8fb928a78274, 2026-04-30",
+        "github.com/adrianwedd/wolf-clan/blob/main/tools/video-upscale-realesrgan.ipynb",
+        "Explicit operator confirmation of pre-ChatGPT Google Colab use recorded in the IMOS evidence investigation, 2026-12-04"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
+      "id": "exp.postgresql-engineering",
+      "category": "experience-aggregate",
+      "status": "verified",
+      "claim": "Implemented PostgreSQL schemas and migrations using relational and foreign-key constraints, timestamptz and generated tstzrange values, jsonb telemetry, GiST exclusion constraints, and indexes for experimental configuration, observations and evaluation results.",
+      "qualification": "Dead Air establishes PostgreSQL-specific application engineering and integration-testable constraints, not production database-administrator tenure, operational scale, or ownership of every PostgreSQL-labelled experimental system.",
+      "evidence": [
+        "github.com/adrianwedd/dead-air/blob/main/migrations/001_init.sql",
+        "github.com/adrianwedd/dead-air/blob/main/migrations/002_metrics.sql",
+        "github.com/adrianwedd/dead-air/tree/main/tests"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
       "id": "proj.lulzbench.floor-control-correction",
       "category": "project",
       "status": "verified",
