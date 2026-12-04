@@ -54,19 +54,15 @@ jobs:
           if ! jq -e '.summary.total_commits' "$OLD" >/dev/null 2>&1; then
             MATERIAL=true; REASON="no previous evidence snapshot"
           else
-            OC=$(jq '.summary.total_commits' "$OLD"); NC=$(jq '.summary.total_commits' "$NEW")
-            OR=$(jq '.summary.active_repositories // 0' "$OLD"); NR=$(jq '.summary.active_repositories' "$NEW")
-            OL=$(jq '[.languages | keys[]] | sort | join(",")' "$OLD" 2>/dev/null || echo '""')
-            NL=$(jq '[.languages | keys[]] | sort | join(",")' "$NEW")
-            DIFF=$(( NC > OC ? NC - OC : OC - NC ))
-            # Material: commit volume moved >=25% and >=10 commits, the active-repo
-            # count changed, or the language mix changed.
-            if [ "$DIFF" -ge 10 ] && [ "$DIFF" -ge $(( (OC > 0 ? OC : 1) / 4 )) ]; then
-              MATERIAL=true; REASON="commit volume changed by $DIFF (${OC} -> ${NC})"
-            elif [ "$NR" != "$OR" ]; then
-              MATERIAL=true; REASON="active repositories ${OR} -> ${NR}"
-            elif [ "$NL" != "$OL" ]; then
-              MATERIAL=true; REASON="language mix changed"
+            # Commit volume and language churn are activity, not professional
+            # evidence. Trigger intake only when the public project inventory
+            # itself changes: a new/removed active project or a changed public
+            # description. This is a discovery signal, never automatic claim
+            # admission; the career spine remains the authority.
+            OLD_REPOS=$(jq -c '[.repositories[]? | {name, description}] | sort_by(.name)' "$OLD")
+            NEW_REPOS=$(jq -c '[.repositories[]? | {name, description}] | sort_by(.name)' "$NEW")
+            if [ "$NEW_REPOS" != "$OLD_REPOS" ]; then
+              MATERIAL=true; REASON="public project evidence changed"
             fi
           fi
 

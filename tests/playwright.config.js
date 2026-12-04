@@ -10,6 +10,9 @@ module.exports = defineConfig({
   use: {
     baseURL: 'http://localhost:8274',
     headless: true,
+    launchOptions: process.env.PLAYWRIGHT_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH }
+      : {},
   },
   webServer: {
     command: 'python3 -m http.server 8274',

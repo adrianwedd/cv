@@ -28,6 +28,7 @@ class ContentGuardian {
     constructor() {
         this.dataDir = path.resolve(__dirname, '../../data');
         this.protectedContentPath = path.join(this.dataDir, 'protected-content.json');
+        this.careerSpinePath = path.join(this.dataDir, 'career-spine.json');
         this.baseCvPath = path.join(this.dataDir, 'base-cv.json');
 
         // Define protected content categories that should never be fabricated
@@ -107,10 +108,10 @@ class ContentGuardian {
                     {
                         position: "Systems Analyst / Acting Senior Change Analyst",
                         company: "Homes Tasmania (formerly Department of Communities Tasmania)",
-                        period: "2018 - Present",
+                        period: "May 2018 - Feb 2026",
                         verified: true,
                         source: "employment_records",
-                        protection_reason: "Current verified employment"
+                        protection_reason: "Verified employment"
                     },
                     {
                         position: "ITS Client Services Officer",
@@ -242,6 +243,30 @@ class ContentGuardian {
     }
 
     /**
+     * Load the canonical career spine. Unlike protected-content.json, this is
+     * the owner registry for verified, qualified, retired and unresolved
+     * professional claims. Validation must fail closed if it is unavailable.
+     */
+    async loadCareerSpine() {
+        const raw = await fs.readFile(this.careerSpinePath, 'utf8');
+        const spine = JSON.parse(raw);
+        if (!Array.isArray(spine.claims)) {
+            throw new Error('career-spine.json has no claims array');
+        }
+        return spine;
+    }
+
+    retiredPhrases(spine) {
+        const phrases = [];
+        for (const claim of spine.claims.filter((item) => item.status === 'retired')) {
+            for (const match of claim.claim.matchAll(/'([^']+)'/g)) {
+                if (match[1].trim()) phrases.push({ id: claim.id, phrase: match[1].trim() });
+            }
+        }
+        return phrases;
+    }
+
+    /**
      * Validate CV content against protected registry
      */
     async validateContent() {
@@ -250,6 +275,7 @@ class ContentGuardian {
         try {
             const cvData = JSON.parse(await fs.readFile(this.baseCvPath, 'utf8'));
             const protectedData = await this.loadProtectedData();
+            const careerSpine = await this.loadCareerSpine();
 
             let violations = [];
             const content = JSON.stringify(cvData);
@@ -260,6 +286,21 @@ class ContentGuardian {
                     violations.push({
                         type: 'forbidden_claim',
                         claim: forbiddenClaim,
+                        severity: 'high'
+                    });
+                }
+            }
+
+            // Enforce the canonical registry's explicit rejection semantics.
+            // This keeps retired claims retired even when the older protected
+            // registry has not been regenerated.
+            const normalisedContent = content.toLowerCase();
+            for (const retired of this.retiredPhrases(careerSpine)) {
+                if (normalisedContent.includes(retired.phrase.toLowerCase())) {
+                    violations.push({
+                        type: 'retired_career_claim',
+                        claim: retired.phrase,
+                        claim_id: retired.id,
                         severity: 'high'
                     });
                 }

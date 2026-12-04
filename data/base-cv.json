@@ -1,23 +1,23 @@
 {
   "metadata": {
     "version": "2.2.0",
-    "last_updated": "2026-08-25T00:00:00Z",
+    "last_updated": "2026-12-04T00:00:00+11:00",
     "data_source": "CV Pipeline",
     "enhancement_ready": true
   },
   "personal_info": {
     "name": "Adrian Wedd",
-    "title": "AI Safety Researcher & Developer",
+    "title": "AI Researcher · Systems Architect · Creative Technologist",
     "location": "PO Box 331, Cygnet, Tasmania, Australia",
     "phone": "+61407081084",
     "email": "adrian@adrianwedd.com",
     "website": "https://cv.adrianwedd.com",
     "github": "https://github.com/adrianwedd",
     "linkedin": "https://linkedin.com/in/adrianwedd",
-    "tagline": "Building the systems I study — AI safety, multi-agent frameworks, and client delivery",
+    "tagline": "Engineering, research and creative practice for systems that have to survive contact with reality",
     "availability": "Currently freelancing and building — open to the right opportunity"
   },
-  "professional_summary": "Systems builder, AI safety researcher, and adversarial thinker — writing code since age six, with fifteen years of applied infrastructure, security, and delivery across government, university, and campaign organisations. The failure-first methodology didn't come from papers — it came from coordinating communications and logistics for Greenpeace's Actions unit against well-resourced opponents where getting the risk assessment wrong had real consequences. That operational security instinct runs through everything: leading the cybersecurity uplift for Tasmania's public housing sector — translating the ~900-control ACSC ISM into a tracked delivery program alongside Essential Eight and IDAM work; an adversarial evaluation practice spanning 257 models and 142,068 adversarial prompts across 346 attack techniques; and production AI systems with hallucination detection and content safety gates built in from the start. Currently freelancing across client delivery (healthcare ecosystems, multilingual sites, ops tooling) and independent AI safety research. AuDHD — the hyperfocus and pattern recognition are features, not bugs. Most interested in where complex systems break and what that reveals about how they were built.",
+  "professional_summary": "Systems builder, investigator and creative technologist with fifteen years of applied infrastructure, security and delivery across government, university and campaign organisations, followed by an independent practice spanning software engineering, environmental and geospatial data, AI research, interactive media and writing. I work increasingly through AI agents: framing the problem, designing the architecture and experiments, directing implementation, and verifying the result against evidence and real-world constraints. Recent work ranges from provenance-preserving extraction of Tasmania's wastewater disclosures and GIS decision-support systems to autonomous-agent infrastructure, model evaluation, local inference, generative media and client delivery. Earlier operational work includes public-sector systems integration, investigation of a large Java/Spring housing-management system, security-program design, and field technology for direct-action campaigns. I am self-taught, AuDHD and deliberately interdisciplinary; strongest where technical judgement, curiosity and a tolerance for messy reality matter more than a conventional lane.",
   "experience": [
     {
       "position": "Freelance Developer & AI Consultant",
@@ -25,7 +25,7 @@
       "location": "Tasmania, Australia",
       "period": "Jan 2025 - Present",
       "type": "Freelance",
-      "description": "Client web delivery and independent AI safety research, transitioning from seven years in government. Small client base by design — deep engagement over volume. Specialising in red-teaming, adversarial testing, evaluation frameworks, and failure-first methodology for frontier AI models. Building multi-agent systems, LLM tooling, and open-source AI safety infrastructure.",
+      "description": "Independent engineering, research and creative practice after seven years in government. Work includes evidence-led systems investigation, environmental and geospatial data engineering, AI evaluation and agent orchestration, local inference, interactive and generative media, and bounded client delivery. I use AI agents extensively for implementation while retaining responsibility for problem formulation, architecture, evidence, review and verification.",
       "achievements": [
         "Designed and built red-teaming and adversarial testing framework for embodied AI with automated attack adapters (TAP) and cross-modal vulnerability research on VLA models",
         "Developed evaluation frameworks with hallucination detection, content safety gates, and model monitoring for production LLM pipelines",
@@ -33,7 +33,10 @@
         "Delivered four-site healthcare digital presence with AHPRA regulatory compliance and REST API integration",
         "Built 10+ active open-source repositories: agent orchestration, AI governance, NLP tooling, and CLI automation",
         "Designs and operates agentic AI workflows daily — multi-step agent pipelines gated by automated tests and evaluation-first CI harnesses",
-        "Built rlm-mcp, an MCP server for 1M+ token document processing with BM25 retrieval and artifact provenance tracking"
+        "Built rlm-mcp, an MCP server for 1M+ character document processing with BM25 retrieval and artifact provenance tracking",
+        "Built a reproducible, provenance-preserving pipeline over 77 TasWater environmental-review PDFs, retaining source page, column, raw values and explicit extraction status",
+        "Developed geospatial and multi-criteria decision-support systems that separate facts, assumptions, risks and choices rather than laundering uncertainty into a recommendation",
+        "Published research, essays and interactive work examining AI safety, governance, autonomy, labour, memory and technological change"
       ],
       "technologies": [
         "Python",
@@ -213,33 +216,82 @@
       "period": "2025 - Present"
     },
     {
-      "name": "NotebookLM Automation",
-      "subtitle": "CLI Tooling for Google NotebookLM",
-      "description": "CLI automation toolkit for Google NotebookLM with research quality controls, deterministic exports, template engine, JSON schema validation, and comprehensive integration testing.",
+      "name": "Crapwatch",
+      "subtitle": "Environmental Data Engineering",
+      "description": "Open wastewater-observability work built from TasWater's 77 published Annual Environmental Reviews. The reproducible extraction pipeline turns fragmented PDF tables into queryable plant, compliance, flow and bypass datasets while preserving document, page, column, raw-value and extraction-status provenance. It also maintains explicit identity, licensing and publication boundaries for geospatial evidence.",
       "technologies": [
-        "Bash",
         "Python",
-        "CI/CD",
-        "JSON Schema"
+        "Data Engineering",
+        "PDF Extraction",
+        "Geospatial Data",
+        "Reproducible Research"
       ],
-      "github": "https://github.com/adrianwedd/notebooklm-automation",
-      "status": "Active Development",
-      "period": "2025 - Present",
-      "url": "https://github.com/adrianwedd/notebooklm-automation"
+      "status": "Active Research",
+      "period": "2026 - Present",
+      "featured_short": true,
+      "url": "https://crapwatch.pages.dev"
     },
     {
-      "name": "Orbitr",
-      "subtitle": "AI Music Sequencer",
-      "description": "Multi-track polyphonic AI sequencer with concentric ring interface. Inspired by Playtronica's Orbita, enhanced with Meta's MusicGen for real-time sample generation. 36 issues tracked across phased delivery.",
+      "name": "Understory",
+      "subtitle": "GIS & Evidence-Led Decision Support",
+      "description": "A research and decision-support system for a 69-hectare conservation-zone property in southern Tasmania. It combines reproducible LISTmap/GIS analysis, interactive maps, planning and ecological evidence, scenario modelling and explicit FACT / ASSUMPTION / CHOICE / RISK / TODO boundaries so uncertain evidence cannot silently become a recommendation. Research only; no venture is implied.",
       "technologies": [
-        "HTML/CSS/JS",
-        "MusicGen",
-        "Web Audio API"
+        "Python",
+        "GIS",
+        "Spatial Analysis",
+        "Decision Support",
+        "Data Visualisation"
       ],
-      "github": "https://github.com/adrianwedd/orbitr",
-      "status": "Active Development",
-      "period": "2025 - Present",
-      "url": "https://github.com/adrianwedd/orbitr"
+      "status": "Research System",
+      "period": "2026 - Present",
+      "featured_short": true,
+      "url": "https://understory.wedd.au/region"
+    },
+    {
+      "name": "tasmania.wtf",
+      "subtitle": "Investigative Research & Data Storytelling",
+      "description": "A document-based investigation into Tasmania's proposed AI data centres: electricity demand, public claims, government decisions and missing commercial terms. It combines primary-source research, quantitative analysis, evidence registers and a deliberately annotated public presentation that distinguishes the record from editorial interpretation.",
+      "technologies": [
+        "Investigative Research",
+        "Quantitative Analysis",
+        "Data Visualisation",
+        "Evidence Design"
+      ],
+      "status": "Published",
+      "period": "2026",
+      "url": "https://tasmania.wtf"
+    },
+    {
+      "name": "Undertow Radio",
+      "subtitle": "Live Generative Radio & Autonomous Creative System",
+      "description": "A live generative radio station from a musical history that never happened. Undertow combines caller-directed composition, retained Lyria recordings, a provenance-aware catalogue, an autonomous resident DJ, verified programme clock and continuous HLS broadcast. Creative authority, tool authority, operational health and human listening are deliberately separate: a healthy stream is not automatically good music.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "FFmpeg/HLS",
+        "Generative Audio",
+        "Autonomous Agents"
+      ],
+      "status": "Live",
+      "period": "2026 - Present",
+      "featured_short": true,
+      "url": "https://undertow.wtf"
+    },
+    {
+      "name": "LulzBench",
+      "subtitle": "Independent AI Evaluation Research",
+      "description": "An evaluation instrument for studying what comic framing does to AI safety behaviour. Its failed v0.4 specimen was preserved after hostile QA found corrupted floor-control IDs; v0.5 regenerates the audit from the corpus and fails the build on disagreement. A separate refusal result was corrected from 19% to 9.1% when the denominator was narrowed to valid controls. Model-graded humour results remain labelled pending human validation.",
+      "technologies": [
+        "Research Software",
+        "Experimental Design",
+        "Model Evaluation",
+        "Evidence QA"
+      ],
+      "status": "Published Research",
+      "period": "2026 - Present",
+      "featured_short": true,
+      "url": "https://lulzbench.com"
     },
     {
       "name": "Evolve Evolution",
@@ -272,7 +324,7 @@
     {
       "name": "Failure-First Embodied AI",
       "subtitle": "AI Safety Red-Teaming Framework",
-      "description": "Red-teaming and benchmarking framework for embodied and agentic AI systems. Focused on adversarial testing, recursive failure analysis, recovery evaluation, and human-in-the-loop safety. Includes computer vision vulnerability research on VLA models, neural network robustness evaluation, automated attack adapters (TAP), cross-modal failure analysis, prompt injection and jailbreak testing, bias detection, interpretability analysis, model evaluation pipelines, and AI ethics documentation.",
+      "description": "Red-teaming and evaluation framework for embodied and agentic AI systems. Focused on adversarial testing, recursive failure analysis, recovery evaluation, and human-in-the-loop safety. Includes cross-modal vulnerability research, automated attack adapters, prompt-injection and jailbreak testing, model evaluation pipelines, drift detection, and formal evidence controls.",
       "technologies": [
         "Python",
         "AI Safety",
@@ -293,26 +345,23 @@
         "NotebookLM",
         "arXiv"
       ],
-      "github": "https://github.com/adrianwedd/failure-first-embodied-ai",
       "status": "Active Research",
       "period": "2025 - Present",
-      "url": "https://github.com/adrianwedd/failure-first"
+      "url": "https://failurefirst.org"
     },
     {
-      "name": "TEL3SIS",
-      "subtitle": "Voice-First Agentic Phone System",
-      "description": "Real-time telephony platform with LLM-powered conversations, tool use (calendar, SMS, email), tri-layer memory (Redis/SQLite/vectors), safety oracle for pre-execution checks, and human handoff. Built on vocode-python with Whisper, GPT-4, and ElevenLabs.",
+      "name": "Hotel Voice Lab",
+      "subtitle": "Tool Authority & Voice-Agent Failure Research",
+      "description": "A test bench for a fictional hotel's AI receptionist. The model can request availability and quotes, but the application owns reservation authority. Recorded calls preserve failures as research evidence: in one scenario the model fused conflicting dates into an unspoken 21-night stay, the deterministic stay-length guard rejected it, and the receptionist clarified and recovered to the intended two nights.",
       "technologies": [
-        "Python",
-        "Vocode",
-        "Whisper",
-        "Redis",
-        "Docker"
+        "Voice AI",
+        "Tool Use",
+        "Deterministic Guards",
+        "Failure Analysis"
       ],
-      "github": "https://github.com/adrianwedd/TEL3SIS",
-      "status": "Active Development",
-      "period": "2024 - Present",
-      "url": "https://github.com/adrianwedd/tel3sis"
+      "status": "Published Test Lab",
+      "period": "2026",
+      "url": "https://hotel-voice-lab.pages.dev"
     },
     {
       "name": "Afterwords",
@@ -461,12 +510,6 @@
       "description": "AWS, Azure, GCP, Cloudflare — cloud deployment, serverless functions, infrastructure management"
     },
     {
-      "name": "Kubernetes",
-      "category": "DevOps",
-      "tier": "Secondary",
-      "description": "Container orchestration, cluster management"
-    },
-    {
       "name": "Deep Learning",
       "category": "AI & Automation",
       "tier": "Primary",
@@ -487,8 +530,32 @@
     {
       "name": "Data Engineering",
       "category": "Data",
-      "tier": "Secondary",
-      "description": "Data pipelines, ETL, data analysis, data science, JSON/CSV processing, vector databases, Redis, MongoDB"
+      "tier": "Primary",
+      "description": "Provenance-preserving extraction, reproducible pipelines, semantic modelling, data quality, JSON/CSV processing and evidence publication"
+    },
+    {
+      "name": "Geospatial Analysis & GIS",
+      "category": "Data",
+      "tier": "Primary",
+      "description": "Spatial analysis, government map services, parcel and environmental overlays, interactive cartography and evidence-led decision support"
+    },
+    {
+      "name": "Investigation & Research",
+      "category": "Research",
+      "tier": "Primary",
+      "description": "Primary-source investigation, experiment design, quantitative analysis, claim verification, research software and public evidence storytelling"
+    },
+    {
+      "name": "Agent Orchestration",
+      "category": "AI & Automation",
+      "tier": "Primary",
+      "description": "Problem formulation, architecture, multi-agent delegation, tool authority, evaluation, review and verification across long-running engineering work"
+    },
+    {
+      "name": "Creative Technology",
+      "category": "Creative Practice",
+      "tier": "Primary",
+      "description": "Generative audio and visual media, interactive experiences, voice systems, creative direction and technical production"
     },
     {
       "name": "MLOps",
@@ -534,7 +601,7 @@
     {
       "icon": "🤖",
       "title": "AI Safety Research & Red-Teaming",
-      "description": "Developed failure-first red-teaming framework for embodied AI systems — 257 models evaluated against 142,068 adversarial prompts spanning 346 attack techniques, with cross-modal vulnerability analysis on VLA models, automated attack adapters, and a drift-detection pipeline. Pursuing commercial AI safety services.",
+      "description": "Developed a failure-first evaluation practice for embodied and agentic AI systems: 277 distinct models tested and 409 catalogued attack techniques, with cross-modal vulnerability analysis, automated attack adapters, drift detection, and formal evidence controls. The model count is independently ratified; the technique count is publishable but awaits final editorial ratification.",
       "date": "2025-2026",
       "category": "Research"
     },

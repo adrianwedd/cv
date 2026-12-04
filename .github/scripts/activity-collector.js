@@ -38,6 +38,15 @@ async function gh(url, accept = 'application/vnd.github+json') {
   return res.json();
 }
 
+async function allPublicRepos() {
+  const repos = [];
+  for (let page = 1; ; page++) {
+    const batch = await gh(`/users/${USER}/repos?per_page=100&sort=pushed&page=${page}`);
+    repos.push(...batch);
+    if (batch.length < 100) return repos;
+  }
+}
+
 async function graphql(query, variables) {
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
@@ -108,7 +117,10 @@ async function main() {
   const commit_timeline = [...timeline.entries()].sort().map(([week, repos]) => ({ week, repos }));
 
   // 2. Repository inventory + language mix.
-  const repos = await gh(`/users/${USER}/repos?per_page=100&sort=pushed`);
+  // The account has more than 100 public repositories. Paginate until the API
+  // is exhausted: the old one-page inventory silently erased older and less
+  // commit-active work from discovery.
+  const repos = await allPublicRepos();
   const languages = {};
   for (const r of repos) {
     if (r.language) languages[r.language] = (languages[r.language] || 0) + (r.size || 1);

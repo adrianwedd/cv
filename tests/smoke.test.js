@@ -147,4 +147,17 @@ test.describe('CV Site Smoke Tests', () => {
     const count = await skillCategories.count();
     expect(count).toBeGreaterThan(0);
   });
+
+  test('mobile layout has no horizontal overflow and keeps the professional identity visible', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    const layout = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(layout.content).toBeLessThanOrEqual(layout.viewport);
+    await expect(page.locator('#header .title')).toHaveText('AI Researcher · Systems Architect · Creative Technologist');
+  });
 });
