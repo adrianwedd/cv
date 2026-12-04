@@ -25,7 +25,7 @@
       "location": "Tasmania, Australia",
       "period": "Jan 2025 - Present",
       "type": "Freelance",
-      "description": "Independent engineering, research and creative practice after seven years in government. Work includes evidence-led systems investigation, environmental and geospatial data engineering, AI evaluation and agent orchestration, local inference, interactive and generative media, and bounded client delivery. I use AI agents extensively for implementation while retaining responsibility for problem formulation, architecture, evidence, review and verification.",
+      "description": "Independent engineering, research and creative practice after eleven years inside Tasmanian public institutions, including nearly eight years at Homes Tasmania. Work includes evidence-led systems investigation, environmental and geospatial data engineering, AI evaluation and agent orchestration, local inference, interactive and generative media, and bounded client delivery. I use AI agents extensively for implementation while retaining responsibility for problem formulation, architecture, evidence, review and verification.",
       "achievements": [
         "Designed and built red-teaming and adversarial testing framework for embodied AI with automated attack adapters (TAP) and cross-modal vulnerability research on VLA models",
         "Developed evaluation frameworks with hallucination detection, content safety gates, and model monitoring for production LLM pipelines",
