@@ -310,17 +310,19 @@
       "url": "https://evolvechiropractictas.com"
     },
     {
-      "name": "Tanda Pizza",
-      "subtitle": "Localized Restaurant Website",
-      "description": "Static website for a Bali-based restaurant, localized to 5 languages with WhatsApp ordering integration and gluten-free menu filtering.",
+      "name": "Dead Air",
+      "subtitle": "Voice-Agent Evaluation & Observability",
+      "description": "A deterministic evaluation harness for voice agents that scores conversation outcomes, expected tool sequences, booking integrity, turn-taking, barge-in, mishearing recovery and latency budgets. The scripted Tier-1 gate and Postgres-backed evidence model are implemented; real audio timing, hosted long-term metrics and PSTN operation remain separate later-stage boundaries.",
       "technologies": [
-        "HTML/CSS/JS",
-        "i18n",
-        "WhatsApp API"
+        "TypeScript",
+        "Voice AI",
+        "Evaluation Harnesses",
+        "PostgreSQL",
+        "Observability"
       ],
-      "status": "Client Delivery",
+      "status": "Implemented Evaluation System",
       "period": "2026",
-      "url": "https://tandapizza.com"
+      "url": "https://dead-air-dashboard.pages.dev"
     },
     {
       "name": "Failure-First Embodied AI",
@@ -343,8 +345,7 @@
         "Content Safety",
         "Responsible AI",
         "Deep Learning",
-        "NotebookLM",
-        "arXiv"
+        "NotebookLM"
       ],
       "status": "Active Research",
       "period": "2025 - Present",
@@ -366,12 +367,12 @@
     },
     {
       "name": "Afterwords",
-      "description": "Give Claude Code a voice. Local zero-shot voice cloning TTS server for Mac — clone any voice from a 15-second YouTube clip and run it on Apple Silicon. Pairs with Claude Code for full voice conversations. No cloud API, no subscription, no data leaves the machine. ~15 voices included out of the box.",
+      "description": "Local zero-shot voice-cloning TTS for Apple Silicon, with 102 voice families and 198 profiles on the current Qwen3-TTS path. It speaks responses from Claude Code, Codex, Cursor, Gemini/Antigravity and Hermes through a shared, serialised playback system. Local operation is the default; the separately controlled cloud tier is optional.",
       "url": "https://adrianwedd.github.io/afterwords",
       "highlights": [
-        "Zero-shot voice cloning running locally on Apple Silicon with no cloud dependencies",
-        "Complements Claude Code's /voice input with TTS output for full voice loop",
-        "Privacy-first: all processing on-device, no data leaves the machine"
+        "Zero-shot voice cloning running locally on Apple Silicon",
+        "102 voice families and 198 profiles on the current supported path",
+        "Six coding-agent integrations share durable queue and playback-lock infrastructure"
       ]
     },
     {
@@ -472,7 +473,7 @@
       "name": "ML Libraries",
       "category": "AI & Automation",
       "tier": "Secondary",
-      "description": "PyTorch, TensorFlow, Hugging Face Transformers, scikit-learn, NumPy, Pandas, spaCy, NLTK — deep learning, neural networks, supervised and unsupervised learning, transformer-based evaluation, and classical machine learning, transfer learning"
+      "description": "PyTorch, Hugging Face, MLX, scikit-learn, NumPy and Pandas across model evaluation, local inference and bounded training experiments"
     },
     {
       "name": "MCP Development",
@@ -507,14 +508,14 @@
     {
       "name": "Cloud Platforms",
       "category": "Infrastructure",
-      "tier": "Primary",
-      "description": "AWS, Azure, GCP, Cloudflare — cloud deployment, serverless functions, infrastructure management"
+      "tier": "Secondary",
+      "description": "Cloudflare production delivery, Azure in public-sector systems, and bounded AWS/GCP project work"
     },
     {
-      "name": "Deep Learning",
+      "name": "Neural Models",
       "category": "AI & Automation",
-      "tier": "Primary",
-      "description": "Neural networks, transformer architectures, CNN, RNN, model training and evaluation, transfer learning"
+      "tier": "Secondary",
+      "description": "Model evaluation, local inference, transfer-learning experiments and operator-confirmed RAVE neural-audio training; not a production training-programme claim"
     },
     {
       "name": "Generative AI",
@@ -557,12 +558,6 @@
       "category": "Creative Practice",
       "tier": "Primary",
       "description": "Generative audio and visual media, interactive experiences, voice systems, creative direction and technical production"
-    },
-    {
-      "name": "MLOps",
-      "category": "DevOps",
-      "tier": "Secondary",
-      "description": "Model deployment, model monitoring, production ML pipelines, experiment tracking"
     },
     {
       "name": "FastAPI",
