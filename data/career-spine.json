@@ -126,6 +126,19 @@
       "evidence": ["job-search TasNetworks 11044 QA footer"]
     },
     {
+      "id": "ach.homes.hms-investigation",
+      "category": "achievement",
+      "status": "qualified",
+      "claim": "At Homes Tasmania, Adrian worked inside a substantial vendor-built Java/Spring Housing Management System and used AI-assisted code analysis to investigate defects, identify security weaknesses and establish root causes across the existing enterprise codebase.",
+      "qualification": "The technical environment is corroborated by four private HMS repositories containing substantial Java application and test code. This does not establish Adrian's authorship of the HMS, sole or unaided implementation, Spring Boot, Maven, Hibernate/JPA or a microservices architecture. The comparative account that AI assistance accelerated diagnosis beyond external developers is operator testimony, not an independently measured performance claim.",
+      "evidence": [
+        "Explicit operator account in the professional-identity reconciliation thread, 2026-12-04",
+        "HomesTasmania/HMS private repository path inventory: vendor namespace com.geometryit, Spring MVC/Security, Velocity views, Activiti BPMN and DAO/model layers",
+        "adrianwedd/HMS-test, adrianwedd/HMS-EXT-test and adrianwedd/HT-Katalon-HMS-Online private repository inventories, inspected read-only 2026-12-04"
+      ],
+      "last_verified": "2026-12-04"
+    },
+    {
       "id": "ach.homes.vendor-program",
       "category": "achievement",
       "status": "verified",

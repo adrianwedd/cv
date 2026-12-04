@@ -69,6 +69,7 @@
       "description": "Led systems integration, security uplift, and digital transformation for Tasmania's public housing sector — an agency holding sensitive personal data on vulnerable Tasmanians. Built the department's ISM-aligned security program and the automation and integration backbone of a regulated system-of-record environment. Acting Senior Change Analyst, Feb–Nov 2023.",
       "achievements": [
         "Designed and implemented RESTful API integrations and SFTP data exchange for the Housing Management System",
+        "Investigated defects and security weaknesses in the vendor-built Java/Spring Housing Management System, using AI-assisted code analysis to trace behaviour and establish root causes across an unfamiliar enterprise codebase",
         "Built the department's ISM-aligned security program: interpreted ~900 ACSC ISM controls across 22 guideline domains into a structured, owned, trackable delivery program; led the cybersecurity uplift across Essential Eight and IDAM",
         "Implemented identity and access management (IDAM) controls reducing unauthorised access risk",
         "Built Python and PowerShell automation scripts for operational workflows, reducing manual processing time",
