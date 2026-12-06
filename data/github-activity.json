@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-02T20:08:47.157Z",
+  "generated_at": "2026-12-06T20:05:28.453Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 97,
-    "commit_contributions_9mo": 8085,
-    "active_repositories": 13,
-    "total_repositories": 100,
-    "total_stars": 50,
+    "total_commits": 203,
+    "commit_contributions_9mo": 8090,
+    "active_repositories": 12,
+    "total_repositories": 287,
+    "total_stars": 101,
     "tracking_status": "active"
   },
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 4245
+      "commits": 4145
     },
     {
       "name": "failure-first",
-      "commits": 1454
+      "commits": 1492
     },
     {
       "name": "adrianwedd.com",
-      "commits": 1318
+      "commits": 1330
     },
     {
       "name": "afterwords",
-      "commits": 566
+      "commits": 608
     },
     {
       "name": "afterwords-app",
@@ -37,6 +37,10 @@
     {
       "name": "clawdcraft",
       "commits": 47
+    },
+    {
+      "name": "cv",
+      "commits": 35
     },
     {
       "name": "ADHDo",
@@ -55,10 +59,6 @@
       "commits": 24
     },
     {
-      "name": "cv",
-      "commits": 20
-    },
-    {
       "name": "Agentic-Index",
       "commits": 19
     },
@@ -75,10 +75,6 @@
       "commits": 11
     },
     {
-      "name": "homelab-scripts",
-      "commits": 10
-    },
-    {
       "name": "factory-floor-site",
       "commits": 9
     },
@@ -92,14 +88,18 @@
     },
     {
       "name": "adrianwedd",
-      "commits": 5
+      "commits": 7
     },
     {
-      "name": "adrianwedd.dev",
-      "commits": 4
+      "name": "homelab-scripts",
+      "commits": 6
     },
     {
       "name": "TEL3SIS",
+      "commits": 4
+    },
+    {
+      "name": "adrianwedd.dev",
       "commits": 4
     },
     {
@@ -113,41 +113,46 @@
   ],
   "commit_timeline": [
     {
-      "week": "2026-11-22",
+      "week": "2026-11-29",
       "repos": {
-        "failure-first": 2,
-        "status": 11,
-        "twitb-status": 4
+        "status": 9,
+        "failure-first": 12,
+        "cv": 4,
+        "adrianwedd.com": 6,
+        "twitb-status": 6,
+        "adrianwedd": 2,
+        "afterwords": 4
       }
     },
     {
-      "week": "2026-11-29",
+      "week": "2026-12-06",
       "repos": {
-        "twitb-status": 5,
-        "status": 13
+        "adrianwedd.com": 2,
+        "status": 1
       }
     }
   ],
   "languages": {
-    "JSON": 164226,
-    "Markdown": 844220,
-    "JavaScript": 170760,
-    "Python": 3409046,
-    "TypeScript": 1671470,
-    "HTML": 9094,
+    "JSON": 164227,
+    "TypeScript": 1892649,
+    "Markdown": 862545,
+    "JavaScript": 175990,
+    "Python": 10676043,
+    "HTML": 530710,
     "Astro": 1370,
     "Swift": 376,
     "Java": 41939,
-    "Jupyter Notebook": 12365
+    "Jupyter Notebook": 134347,
+    "Shell": 3055,
+    "Rust": 31808,
+    "MDX": 141460,
+    "PHP": 125092,
+    "CSS": 2175
   },
   "heatmap": [
     {
-      "date": "2026-03-01",
-      "count": 24
-    },
-    {
       "date": "2026-03-08",
-      "count": 1107
+      "count": 808
     },
     {
       "date": "2026-03-15",
@@ -279,7 +284,7 @@
     },
     {
       "date": "2026-10-25",
-      "count": 844
+      "count": 845
     },
     {
       "date": "2026-11-01",
@@ -295,11 +300,15 @@
     },
     {
       "date": "2026-11-22",
-      "count": 1162
+      "count": 1181
     },
     {
       "date": "2026-11-29",
-      "count": 481
+      "count": 1064
+    },
+    {
+      "date": "2026-12-06",
+      "count": 324
     }
   ],
   "repositories": [
@@ -307,22 +316,50 @@
       "name": "failurefirst-status",
       "description": "Status page for failurefirst.org — powered by Upptime",
       "language": "JSON",
-      "last_push": "2026-12-02",
+      "last_push": "2026-12-06",
+      "stars": 0
+    },
+    {
+      "name": "adrianwedd.com",
+      "description": "adrianwedd.com — living workshop",
+      "language": "TypeScript",
+      "last_push": "2026-12-06",
       "stars": 0
     },
     {
       "name": "status",
       "description": "Status page and uptime monitoring for adrianwedd.com and related services",
       "language": "Markdown",
-      "last_push": "2026-12-02",
+      "last_push": "2026-12-06",
       "stars": 0
     },
     {
       "name": "adrianwedd",
       "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
       "language": "JavaScript",
-      "last_push": "2026-12-02",
+      "last_push": "2026-12-06",
       "stars": 0
+    },
+    {
+      "name": "afterwords",
+      "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
+      "language": "Python",
+      "last_push": "2026-12-06",
+      "stars": 2
+    },
+    {
+      "name": "twitb-status",
+      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
+      "language": "Markdown",
+      "last_push": "2026-12-06",
+      "stars": 0
+    },
+    {
+      "name": "cv",
+      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
+      "language": "JavaScript",
+      "last_push": "2026-12-04",
+      "stars": 4
     },
     {
       "name": "hermes-agent",
@@ -330,34 +367,6 @@
       "language": "Python",
       "last_push": "2026-12-02",
       "stars": 0
-    },
-    {
-      "name": "afterwords",
-      "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
-      "language": "Python",
-      "last_push": "2026-12-02",
-      "stars": 2
-    },
-    {
-      "name": "twitb-status",
-      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
-      "language": "Markdown",
-      "last_push": "2026-12-02",
-      "stars": 0
-    },
-    {
-      "name": "adrianwedd.com",
-      "description": "adrianwedd.com — living workshop",
-      "language": "TypeScript",
-      "last_push": "2026-12-01",
-      "stars": 0
-    },
-    {
-      "name": "cv",
-      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
-      "language": "JavaScript",
-      "last_push": "2026-11-30",
-      "stars": 4
     },
     {
       "name": "TEL3SIS",
@@ -385,13 +394,6 @@
       "description": "LIST OF ALL MY JAILBREAKS",
       "language": null,
       "last_push": "2026-11-11",
-      "stars": 0
-    },
-    {
-      "name": "Bluetti_ESP32_Bridge",
-      "description": "Bluetti Power Station ESP32 Bluetooth to MQTT Bridge",
-      "language": null,
-      "last_push": "2026-11-06",
       "stars": 0
     }
   ]
