@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * CV Keyword Scorer — CI gate for the CV enhancement pipeline
- * Runs after enhance.js as an ATS-coverage report and floor check.
+ * CV Keyword Scorer — CI gate for the CV pipeline
+ * Runs as an ATS-coverage report and floor check in the validation gate.
  * Keywords listed here MUST be evidence-backed (see data/career-spine.json):
  * the scorer must never create pressure to claim technologies Adrian does
  * not use. Retired claims (Anthropic SDK, LangChain/LangGraph as current
@@ -101,8 +101,8 @@ const text = extractText(cvPath);
 const { percentage, results, topMissing } = analyse(text);
 
 if (isGaps) {
-  // Output JSON for enhance.js to consume (gaps are advisory: enhance.js
-  // instructs the model to cover them "only where truthful")
+  // Output JSON for human review. Gaps are advisory: they are never a licence
+  // to claim a technology the career spine cannot support.
   console.log(JSON.stringify({ ats_score: percentage, top_missing: topMissing.slice(0,15) }, null, 2));
   process.exit(0);
 }
