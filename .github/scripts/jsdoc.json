@@ -2,8 +2,6 @@
     "source": {
         "include": [
             ".github/scripts/activity-collector.js",
-            ".github/scripts/enhance.js",
-            ".github/scripts/verify-proposals.js",
             ".github/scripts/cv-generator.js",
             "assets/script.js"
         ],

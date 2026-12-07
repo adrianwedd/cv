@@ -1,11 +1,16 @@
 name: CV Enhancement Pipeline
 
 # Evidence-driven CV pipeline with explicit stage semantics:
-#   ingest -> propose (AI) -> verify/apply -> validate (hard gate) -> render -> publish
+#   ingest -> propose (RETIRED) -> validate (hard gate) -> render -> publish
 #
-# Stage outcomes are real: the AI stage reports SUCCESS / SKIPPED / FAILED and the
-# commit message states exactly what happened. A failed stage never masquerades
-# as a success downstream.
+# Stage outcomes are real: each stage reports SUCCESS / SKIPPED / FAILED / RETIRED
+# and the commit message states exactly what happened. A failed stage never
+# masquerades as a success downstream.
+#
+# The AI proposal stage was retired on 2026-12-07. It had been paused since #402
+# and had already stopped running: the canonical evidence path is now the career
+# spine (data/career-spine.json) plus reviewed promotion from job-search, so no
+# generated prose reaches base-cv.json. See docs/retired-ai-enhancement.md.
 #
 # Triggers — meaningful events, not a daily rewrite:
 #   - workflow_dispatch: explicit refresh (optionally proposals-only dry run)
@@ -32,8 +37,6 @@ on:
 
 env:
   TIMEZONE: 'Australia/Tasmania'
-  AI_PROVIDER: openrouter
-  AI_MODEL: deepseek/deepseek-v4-flash
 
 jobs:
   pipeline:
@@ -87,11 +90,11 @@ jobs:
           MINING_DEPTH: comprehensive
           LOOKBACK_DAYS: 90
 
-      # Prose proposals are paused during manual CV recuration. Skip applying
-      # proposals too, since retained files can belong to an earlier run.
-      - name: Record paused prose enhancement
+      # AI prose proposals are retired, not paused: the stage deliberately does
+      # nothing and says so. No proposal artifact is read, nothing can be applied.
+      - name: Record retired prose enhancement
         id: propose
-        run: echo "status=SKIPPED" >> "$GITHUB_OUTPUT"
+        run: echo "status=RETIRED" >> "$GITHUB_OUTPUT"
 
       # ── Stage 4: hard validation gate ───────────────────────────────────────
       - name: Validate — content integrity gate
@@ -137,7 +140,7 @@ jobs:
             echo "No content changes — nothing to publish"
             exit 0
           fi
-          MEANINGFUL=$(git diff --cached --numstat -- ':!assets/*.pdf' ':!data/ai-enhancements.json' | wc -l)
+          MEANINGFUL=$(git diff --cached --numstat -- ':!assets/*.pdf' | wc -l)
           if [ "$MEANINGFUL" -eq 0 ] && [ "0" = "0" ]; then
             echo "Only volatile files changed (PDF byte-jitter) — nothing to publish"
             exit 0
@@ -147,17 +150,13 @@ jobs:
           PROPOSE="${{ steps.propose.outputs.status }}"
           APPLIED="0"
 
-          if [ "$PROPOSE" = "SUCCESS" ] && [ "$APPLIED" -gt 0 ]; then
-            HEADLINE="cv: apply $APPLIED verified AI-proposed improvement(s)"
-          else
-            HEADLINE="cv: refresh generated site from curated content"
-          fi
+          HEADLINE="cv: refresh generated site from curated content"
 
           git commit -m "$HEADLINE
 
           Trigger: ${{ github.event_name }}
           Evidence ingestion: $INGEST
-          AI proposals: $PROPOSE (provider: ${{ env.AI_PROVIDER }}, model: ${{ env.AI_MODEL }})
+          AI proposals: $PROPOSE (retired 2026-12-07; career spine is the evidence path)
           Proposals applied after verification: $APPLIED
           Validation gate: PASSED (deploys are blocked when it fails)"
 
@@ -174,8 +173,8 @@ jobs:
             echo "| Stage | Outcome |"
             echo "|-------|---------|"
             echo "| Evidence ingestion | ${{ steps.ingest.outputs.status || 'not run' }} |"
-            echo "| AI proposals | ${{ steps.propose.outputs.status || 'not run' }} |"
+            echo "| AI proposals | ${{ steps.propose.outputs.status || 'not run' }} (retired) |"
             echo "| Applied after verification | 0 |"
             echo ""
-            echo "Statuses above are measured, not assumed. See data/proposal-review.json for per-proposal verdicts."
+            echo "Statuses above are measured, not assumed. Prose proposals are retired; curated content is the only source."
           } >> "$GITHUB_STEP_SUMMARY"
