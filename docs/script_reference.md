@@ -1,6 +1,6 @@
 # Script Reference
 
-This section provides an overview of the main JavaScript and Python classes and their key methods used throughout the AI-enhanced CV system. JSDoc HTML documentation is not committed to the repository; it can be generated locally from `.github/scripts/jsdoc.json` by running JSDoc against the scripts.
+This section provides an overview of the main JavaScript and Python classes and their key methods used throughout the CV system. JSDoc HTML documentation is not committed to the repository; it can be generated locally from `.github/scripts/jsdoc.json` by running JSDoc against the scripts.
 
 ## JavaScript Components
 
@@ -13,22 +13,11 @@ This section provides an overview of the main JavaScript and Python classes and 
 *   `main()`: Runs the collection: GraphQL contribution calendar (~9 months, one call), per-repo commit totals, public push events for the commit timeline, repository inventory and language mix, and a cross-repo commit-search count over the lookback window (`LOOKBACK_DAYS`, default 30).
 *   `graphql(query, variables)` / `gh(url, accept)`: Authenticated GitHub GraphQL/REST helpers (require `GITHUB_TOKEN`).
 
-### AI Client (`.github/scripts/ai/client.js`)
+### Career Spine (`data/career-spine.json`)
 
-**Role**: Provider-neutral chat client with explicit SUCCESS/SKIPPED/FAILED semantics. No provider SDKs.
+**Role**: canonical registry of career claims (id, status, qualification, evidence references, last-verified date). Consumed by `content-guardian.js`, `tests/career-spine.test.js` and downstream snapshots in `adrianwedd/job-search`. It is data, not code, so there is no script to run: claims are edited with evidence.
 
-### Key Functions:
-
-*   `chat({ system, prompt, maxTokens, temperature, model })`: Sends one chat request to the configured provider and returns `{ status, text, usage, provider, model }`. Returns `SKIPPED` when no provider is configured.
-*   `detectProvider(env)`: Selects the provider from `AI_PROVIDER` or auto-detects: `openrouter` (`OPENROUTER_API_KEY`, default model `deepseek/deepseek-v4-flash`), `ollama` (`OLLAMA_HOST`), or `gemini` (`GEMINI_API_KEY`).
-
-### Enhancer (`.github/scripts/enhance.js`)
-
-**Role**: The proposal stage. Builds evidence-bounded prompts from `activity-summary.json`, mined narratives, and ATS keyword gaps, then asks the AI provider for per-section rewrites of `professional_summary` and experience/project descriptions. Writes `data/ai-enhancements.json` as **proposals only** (status + per-section verdicts + measured token usage); never touches `base-cv.json`.
-
-### Proposal Verifier (`.github/scripts/verify-proposals.js`)
-
-**Role**: Verification + apply stage. Checks each proposal against the evidence corpus (`base-cv.json`, activity data, narratives, intelligence snapshots) and rejects those with unsupported numbers (quantity guard), new credentials, corporate beige/meta-commentary, or drastic length change. Accepted proposals are applied to `data/base-cv.json`; per-proposal verdicts are recorded in `data/proposal-review.json`. Covered by `verify-proposals.test.js`.
+**Retired**: the AI client (`ai/client.js`), the proposal stage (`enhance.js`) and the verifier (`verify-proposals.js`) were removed on 2026-12-07. See `docs/retired-ai-enhancement.md`.
 
 ### `CVGenerator` (`.github/scripts/cv-generator.js`)
 

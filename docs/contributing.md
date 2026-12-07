@@ -1,6 +1,6 @@
 # Contribution Guidelines
 
-We welcome contributions to the AI-enhanced CV system! By following these guidelines, you can help ensure the quality, consistency, and maintainability of the project.
+We welcome contributions to this CV system! By following these guidelines, you can help ensure the quality, consistency, and maintainability of the project.
 
 ## Getting Started
 
@@ -48,16 +48,6 @@ You can run the core scripts locally for development and testing:
 
     ```bash
     node .github/scripts/activity-collector.js
-    ```
-*   **Propose AI Content Enhancements** (Node.js):
-
-    ```bash
-    node .github/scripts/enhance.js
-    ```
-*   **Verify and Apply Proposals** (Node.js):
-
-    ```bash
-    node .github/scripts/verify-proposals.js
     ```
 *   **Generate CV Website** (Node.js):
 
@@ -132,4 +122,4 @@ This project uses a systematic approach to issue management, guided by the `10x-
 *   **Documentation Issues**: Use the `documentation` label.
 *   **CI/CD Issues**: Use the `ci-cd` label.
 
-Thank you for contributing to the AI-enhanced CV system!
+Thank you for contributing to this CV system!

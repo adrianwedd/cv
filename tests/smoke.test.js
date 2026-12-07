@@ -19,7 +19,7 @@ test.describe('CV Site Smoke Tests', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
-    // Filter out expected network warnings (activity-summary, ai-enhancements may 404)
+    // Filter out expected network warnings (optional data files may 404)
     const realErrors = errors.filter(
       (e) => !e.includes('HTTP 404') && !e.includes('Failed to fetch')
     );

@@ -1,9 +1,8 @@
 /**
  * About / Professional Summary section renderer.
  *
- * Renders only curated content from base-cv.json. AI proposals live in
- * data/ai-enhancements.json and reach the page exclusively via the verified
- * apply step that writes them into base-cv.json — never directly.
+ * Renders only curated content from base-cv.json, which must conform to
+ * data/career-spine.json. Nothing generates prose for this section.
  */
 
 /**

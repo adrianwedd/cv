@@ -21,9 +21,6 @@ function mockFs() {
             summary: { total_commits: 42, active_days: 10, net_lines_contributed: 5000, tracking_status: 'active', last_commit_date: '2026-03-01' },
             last_updated: '2026-03-01T00:00:00Z'
         });
-        if (filePath.includes('ai-enhancements.json')) return JSON.stringify({
-            last_updated: null, professional_summary: {}, skills_enhancement: {}, enhancement_summary: {}
-        });
         return '{}';
     };
     fs.writeFile = async () => {};

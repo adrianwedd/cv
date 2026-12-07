@@ -1,6 +1,6 @@
 # Prompt Engineering Strategy for Claude AI
 
-> **Status: historical.** This document was written for the system's earlier Anthropic Claude integration, which has since been retired. The current pipeline uses a provider-neutral client (`.github/scripts/ai/client.js` — OpenRouter by default, Ollama or Gemini alternatively), and its prompts live in `.github/scripts/enhance.js`. The general prompting principles below remain useful reference material.
+> **Status: historical and fully retired.** This document was written for the system's Anthropic Claude integration. No AI pipeline remains in this repository: the proposal stage, its provider-neutral client and the verifier were removed on 2026-12-07 (`docs/retired-ai-enhancement.md`). Nothing here describes current behaviour; the general prompting principles are kept only as reference material.
 
 This document outlines the core principles and techniques for constructing effective prompts for Anthropic's Claude models within the AI-enhanced CV system. It builds upon the foundational concepts detailed in `docs/research/claude-prompt-engineering-framework.md`.
 
