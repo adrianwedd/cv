@@ -40,15 +40,11 @@
     <link rel="manifest" href="manifest.json">
 
     <!-- Security Headers — 'unsafe-inline' in script-src required for pipeline-injected cv-inline-data; all other inline scripts externalised -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://snap.licdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://www.google-analytics.com https://analytics.google.com https://px.ads.linkedin.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://www.google-analytics.com https://analytics.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- LinkedIn Insight Tag -->
-    <script defer src="assets/linkedin-insight.js"></script>
-    <noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=8890876&fmt=gif" /></noscript>
-
-    <!-- Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ET0FJJS7C7"></script>
+    <!-- Consent — nothing third-party loads until analytics is granted -->
+    <script defer src="assets/consent.js"></script>
     <script defer src="assets/analytics-config.js"></script>
 
     <!-- Styles -->
@@ -298,6 +294,10 @@ window.__ACTIVITY_DATA__ = {"last_updated":"2026-12-02T20:08:47.157Z","lookback_
             <div class="footer-bottom">
                 <div class="copyright">
                     <span>&copy; 2026 Adrian Wedd</span>
+                    <span class="footer-separator">&middot;</span>
+                    <button type="button" class="footer-link" data-consent-settings>Cookie settings</button>
+                    <span class="footer-separator">&middot;</span>
+                    <a class="footer-link" href="https://adrianwedd.com/privacy/" rel="noopener noreferrer">Privacy</a>
                 </div>
             </div>
         </footer>

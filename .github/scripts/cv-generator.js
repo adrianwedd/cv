@@ -532,7 +532,7 @@ window.__ACTIVITY_DATA__ = ${safe(this.activityData || {})};
             }
 
             // Copy additional JS files
-            for (const jsFile of ['curvature-field.js', 'curvature-init.js', 'activity-viz.js', 'linkedin-insight.js', 'analytics-config.js', 'analytics-events.js']) {
+            for (const jsFile of ['curvature-field.js', 'curvature-init.js', 'activity-viz.js', 'consent.js', 'analytics-config.js', 'analytics-events.js']) {
                 const src = path.join(CONFIG.ASSETS_DIR, jsFile);
                 const dst = path.join(assetsOutputDir, jsFile);
                 await fs.copyFile(src, dst).catch(e => console.warn(`⚠️ ${jsFile} not found:`, e.message));

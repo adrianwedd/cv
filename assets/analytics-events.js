@@ -1,5 +1,6 @@
 (function() {
-  if (typeof gtag !== 'function') return;
+// Measurement starts only after analytics consent — see assets/consent.js.
+function start() {
 
   var campaignFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   var attributionKey = 'adrianwedd_attribution';
@@ -75,6 +76,7 @@
   }
 
   decorateMainSiteLinks();
+  if (typeof gtag !== 'function') return; // No analytics consent yet: nothing to measure.
 
   // Section visibility is ordinary engagement, not conversion.
   var sections = ['about', 'experience', 'projects', 'activity', 'skills', 'achievements', 'education', 'interests'];
@@ -134,4 +136,11 @@
       }, 0);
     });
   }
+}
+
+// Link decoration carries campaign provenance into navigation without sending
+// anything anywhere, so it runs before any decision. Measurement starts only
+// after analytics consent — see assets/consent.js.
+start();
+document.addEventListener('cv-analytics-ready', start, { once: true });
 })();
