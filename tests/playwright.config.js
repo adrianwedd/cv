@@ -7,6 +7,11 @@ module.exports = defineConfig({
   testMatch: 'smoke.test.js',
   timeout: 30000,
   retries: 0,
+  // One worker: the suite drives a single static server for the whole repo, and
+  // parallel workers made the section-visibility assertions flake under load
+  // (the DOM is populated by module JS after networkidle). Deterministic beats
+  // fast here; use --workers=N locally when iterating on one test.
+  workers: 1,
   use: {
     baseURL: 'http://localhost:8274',
     headless: true,
