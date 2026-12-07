@@ -19,6 +19,12 @@ applies only the categories it actually uses.
 Absent, malformed, expired or unrecognised state means **denied**. A denial is
 written and kept, so a visitor is asked once, not once per visit.
 
+One host can see the same decision twice: the shared `.adrianwedd.com` cookie,
+and a host-only fallback the CV writes only when the shared cookie cannot be
+set. Both copies are read and the **newest** wins, so an older local copy can
+never shadow a fresher shared decision. Undated legacy letter values always
+lose to a dated decision.
+
 ## Behaviour per property
 
 - `adrianwedd.com` — Google Analytics 4, AdSense and the LinkedIn Insight tag are

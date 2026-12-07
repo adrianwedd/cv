@@ -298,6 +298,37 @@ test.describe('CV Site Smoke Tests', () => {
     expect(requests.some(isGaUrl)).toBe(true);
   });
 
+  test('the newest consent copy wins and undated legacy values lose', async ({ page }) => {
+    await blockThirdParty(page);
+    await page.goto('/');
+
+    const rules = await page.evaluate(() => {
+      const consent = /** @type {any} */ (window).__cvConsent;
+      const now = Math.floor(Date.now() / 1000);
+      const older = consent.decode(`v1.a0.d0.p0.t${now - 3600}`);
+      const newer = consent.decode(`v1.a1.d0.p0.t${now - 60}`);
+      const legacy = consent.decode('adp');
+      const expired = consent.decode(`v1.a1.d0.p0.t${now - 200 * 24 * 3600}`);
+      return {
+        newestOfReversed: consent.newest([older, newer]).analytics,
+        newestOfForward: consent.newest([newer, older]).analytics,
+        legacyTimestamp: legacy.timestamp,
+        legacyVersusDated: consent.newest([legacy, older]).analytics,
+        malformed: consent.decode('v1.a1.d0'),
+        expired,
+      };
+    });
+
+    expect(rules.newestOfReversed).toBe(true);
+    expect(rules.newestOfForward).toBe(true);
+    expect(rules.legacyTimestamp).toBe(0);
+    // An undated legacy decision must not outrank a dated one.
+    expect(rules.legacyVersusDated).toBe(false);
+    expect(rules.malformed).toBeNull();
+    // Past the 180-day window a decision is gone, not stale-but-valid.
+    expect(rules.expired).toBeNull();
+  });
+
   test('footer cookie settings reopen the choice and allow withdrawal', async ({ page, context }) => {
     await context.addCookies([
       { name: 'adrianwedd_consent', value: GRANTED_COOKIE, domain: 'localhost', path: '/' },
