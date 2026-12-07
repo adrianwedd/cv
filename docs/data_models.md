@@ -1,6 +1,6 @@
 # Data Models
 
-This section describes the JSON data models used throughout the AI-enhanced CV system. These files serve as the central data store and communication medium between different components of the pipeline.
+This section describes the JSON data models used throughout the CV system. These files serve as the central data store and communication medium between different components of the pipeline.
 
 ## Overview
 
@@ -10,7 +10,7 @@ The system relies on a set of structured JSON files, primarily located in the `d
 
 ### 1. `base-cv.json`
 
-This file is the source of truth for all CV content: personal details, experience, projects, skills, and achievements. It is human-curated; the only automated writes are verified AI proposals merged in by `verify-proposals.js`.
+This file is the source of truth for all CV content: personal details, experience, projects, skills, and achievements. It is human-curated and must conform to `data/career-spine.json`; nothing writes to it automatically.
 
 ```json
 {
@@ -148,51 +148,11 @@ A compact website summary derived from the same collection run. Its key names ar
 
 > **Note**: Earlier versions emitted richer `professional_metrics`, `skill_analysis`, `data_files`, and `cv_integration` blocks. The current file is trimmed to the keys shown above.
 
-### 4. `ai-enhancements.json`
+### 4. Retired artifacts
 
-The AI proposal artifact written by `enhance.js`. It contains **proposals only** — it is never rendered by the frontend and never applied directly to `base-cv.json`; only `verify-proposals.js` may promote its content.
+`ai-enhancements.json` and `proposal-review.json` were written by the AI proposal stage (`enhance.js` / `verify-proposals.js`), which was removed on 2026-12-07. Nothing reads or writes them. The last recorded proposal run is kept as history at `docs/history/ai-enhancements-2026-11-17.json`; a stale `data/proposal-review.json` may exist locally and is ignored.
 
-```json
-{
-  "status": "string" (SUCCESS | SKIPPED | FAILED),
-  "generated_at": "datetime" (ISO 8601),
-  "provider": "string" (e.g. "openrouter"),
-  "model": "string",
-  "usage": { "input": "number", "output": "number" } (measured token counts),
-  "sections": {
-    "<section id>": {
-      "verdict": "string" (improved | unchanged),
-      "text": "string" (the full proposed replacement),
-      "rationale": "string",
-      "original": "string" (the current text)
-    }
-  },
-  "errors": ["string"]
-}
-```
-
-Section ids are `professional_summary`, `experience[i].description`, and `projects[i].description`.
-
-### 5. `proposal-review.json`
-
-The verification record written by `verify-proposals.js`: one verdict per proposal, stating whether it was applied to `base-cv.json` and why not otherwise.
-
-```json
-{
-  "reviewed_at": "datetime" (ISO 8601),
-  "source_generated_at": "datetime" (matches ai-enhancements.json),
-  "results": [
-    {
-      "id": "string" (section id),
-      "verdict": "string" (accepted | rejected | unchanged),
-      "reason": "string" (present for rejections),
-      "rationale": "string" (the proposer's rationale)
-    }
-  ]
-}
-```
-
-### 6. Integrity & Verification Files
+### 5. Integrity & Verification Files
 
 The `data/` directory also holds several files produced by the validation gates and data-collection steps. These are **generated** outputs (not source-of-truth), unless noted otherwise:
 
@@ -206,8 +166,8 @@ Generated snapshot directories such as `intelligence/` and `narratives/` hold ti
 
 *   `base-cv.json` is the curated source of truth and the only content the site renders.
 *   `github-activity.json` and `activity-summary.json` are collected evidence: they inform the AI proposals, bound the verification corpus, and drive the frontend activity panels.
-*   `ai-enhancements.json` holds AI proposals; `proposal-review.json` records which of them `verify-proposals.js` accepted into `base-cv.json`.
-*   `cv-generator.js` consumes `base-cv.json` and the activity data to produce the final CV outputs — it does not read `ai-enhancements.json`.
+*   `career-spine.json` holds the canonical claims; `base-cv.json` is the curated projection of them.
+*   `cv-generator.js` consumes `base-cv.json` and the activity data to produce the final CV outputs — it reads no generated content.
 
 ## Python Data Models
 

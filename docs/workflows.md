@@ -48,19 +48,19 @@ To keep the CV current using GitHub activity evidence and AI-proposed, verificat
 
 *   **Runs on**: `ubuntu-latest`
 *   **Permissions**:
-    *   `contents: write`: To commit enhanced CV data and the generated assets back to `main`. (This is the only permission declared — there is no `pages: write` or `id-token: write`, because deployment is a git commit to `main` rather than an OIDC GitHub Pages deploy.)
+    *   `contents: write`: commits regenerated data and assets back to `main`. (This is the only permission declared — there is no `pages: write` or `id-token: write`, because deployment is a git commit to `main` rather than an OIDC GitHub Pages deploy.)
 *   **Steps** (in order):
-    *   **`Checkout`** / **`Setup Node.js`** / **`Install dependencies`**: Standard environment setup (`npm ci`).
-    *   **`Unit tests`**: Executes the `.github/scripts` test suite (`cv-generator.test.js`, `verify-proposals.test.js`).
-    *   **`Browser libraries (PDF rendering)`**: Installs the browser dependencies Puppeteer needs for PDF generation.
-    *   **`Ingest — GitHub data mining and narratives`**: Runs `github-data-miner.js` and `narrative-generator.js` to refresh the evidence corpus.
-    *   **`Propose — evidence-bounded AI enhancement`**: Runs `enhance.js`, which asks the configured AI provider for per-section rewrites and writes them to `data/ai-enhancements.json` as **proposals only** — never applied directly. Without an API key this stage reports SKIPPED and the pipeline continues from curated content.
-    *   **`Verify — apply only evidence-supported proposals`**: Runs `verify-proposals.js` (skipped on `dry_run`), which rejects proposals with unsupported numbers, new credentials, corporate filler, or drastic length changes, applies survivors to `data/base-cv.json`, and records verdicts in `data/proposal-review.json`.
-    *   **`Validate — content integrity gate`**: The deployment-blocking validation gate: `tests/validate-json.test.js`, `ai-hallucination-detector.js` (fails if confidence < 70), `content-guardian.js --validate`, and `keyword-scorer.js` (soft gate).
-    *   **`Render — website and PDFs`**: Runs `cv-generator.js` to generate the website and PDF assets into `dist/`.
-    *   **`Lint generated JavaScript`**: Lints the generated output.
-    *   **`Publish — commit if content changed`**: Copies the built `dist/` output back into the working tree on `main` and commits it (GitHub Pages serves `main` root; this is not a GitHub Pages deploy action). The commit message states each stage's real outcome, and a run that changes no content does not commit.
-    *   **`Run summary`**: Generates a summary report visible in the GitHub Actions UI.
+    *   **`Checkout`** / **`Setup Node.js`** / **`Install dependencies`**: standard environment setup (`npm ci`).
+    *   **`Unit tests`**: the `.github/scripts` suite (`activity-collector.test.js`, `content-guardian.test.js`, `cv-generator.test.js`).
+    *   **`Browser libraries (PDF rendering)`**: installs the browser dependencies Puppeteer needs for PDF generation.
+    *   **`Ingest — GitHub data mining and narratives`**: runs `github-data-miner.js` and `narrative-generator.js` to refresh the evidence corpus.
+    *   **`Propose — retired`**: records `RETIRED` and does nothing. No AI provider is called and no proposal artifact is read; see `docs/retired-ai-enhancement.md`.
+    *   **`Validate — content integrity gate`**: the deployment-blocking gate: `tests/validate-json.test.js`, `ai-hallucination-detector.js` (fails below confidence 70), `content-guardian.js --validate`, and `keyword-scorer.js --threshold 35`.
+    *   **`Render — website and PDFs`**: runs `cv-generator.js` to generate the website and PDF assets into `dist/`.
+    *   **`Lint generated JavaScript`**: lints the generated output.
+    *   **`Publish — commit if content changed`**: copies the built `dist/` output back into the working tree on `main` and commits it (GitHub Pages serves `main` root; this is not a GitHub Pages deploy action). The commit message states each stage's real outcome, and a run that changes nothing does not commit.
+    *   **`Run summary`**: generates a summary report visible in the GitHub Actions UI.
+
 
 ### Integrating Python Utilities in Workflows
 

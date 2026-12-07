@@ -1,37 +1,29 @@
 # System Architecture
 
-This section provides a comprehensive overview of the AI-enhanced CV system's architecture, detailing its core components, their roles, and how they interact to create a dynamic and continuously updated professional portfolio.
+This section provides an overview of the CV system's architecture: its components, their roles, and how evidence and curated content reach the published site and PDFs.
 
 ## Overview
 
-The AI-enhanced CV system is designed as a modular, data-driven application that leverages automation and artificial intelligence to maintain an up-to-date and compelling professional profile. It transforms raw GitHub activity and static CV data into an optimized, multi-format CV asset.
+The system is a modular, data-driven application. It transforms curated CV data and measured GitHub activity into a multi-format CV asset. Content authority is `data/career-spine.json`: every public claim traces to a bounded, evidence-referenced spine entry, and curated prose is edited against it rather than generated.
 
-At a high level, the system operates through a pipeline of separated stages, each with explicit outcome semantics (SUCCESS / SKIPPED / FAILED):
+At a high level, the system operates through a pipeline of separated stages, each with explicit outcome semantics (SUCCESS / SKIPPED / FAILED / RETIRED):
 
-1.  **Evidence Ingestion**: Gathers real cross-repo GitHub activity and processes it into meaningful professional metrics.
-2.  **AI Proposal**: Utilizes a large language model (via a provider-neutral client — OpenRouter by default, Ollama or Gemini alternatively) to propose per-section content rewrites bounded by the collected evidence. Proposals are never rendered directly.
-3.  **Verification**: Rejects proposals containing unsupported numbers, new credentials, corporate filler, or drastic length changes; applies only the survivors to `base-cv.json`.
-4.  **Validation & Generation**: Runs hard content-integrity gates, then compiles the verified data into the output formats (web, PDF).
-5.  **Automation & Deployment**: Orchestrates the entire pipeline using GitHub Actions, ensuring continuous updates and deployment to GitHub Pages.
+1.  **Evidence ingestion**: gathers real cross-repo GitHub activity and processes it into supporting professional metrics.
+2.  **Proposal — RETIRED**: the AI proposal stage reports `RETIRED` and does nothing. Generated prose never reaches `base-cv.json`; see `docs/retired-ai-enhancement.md` for why the machinery was removed and what a revival would require.
+3.  **Evidence intake**: candidate claims arrive from `adrianwedd/job-search` (`qa/spine-candidates/`), are promoted into `data/career-spine.json` with evidence, and are projected into `base-cv.json` by review.
+4.  **Validation and generation**: runs the hard content-integrity gates, then compiles the curated data into the output formats (web, PDF).
+5.  **Automation and deployment**: orchestrates the pipeline in GitHub Actions and publishes to GitHub Pages.
 
 ```mermaid
 graph TD
     A[GitHub Activity] --> B(activity-collector.js)
     B --> C{github-activity.json / activity-summary.json}
-    D[base-cv.json] --> E(enhance.js)
-    C --> E
-    E --> F{ai-enhancements.json - proposals}
-    F --> V(verify-proposals.js)
-    C --> V
-    V --> D
-    V --> R{proposal-review.json}
+    S[career-spine.json] --> D[base-cv.json - curated]
     D --> G(cv-generator.js)
     C --> G
     G --> H[Web CV .html]
     G --> I[PDF CV .pdf]
     K[GitHub Actions] --> B
-    K --> E
-    K --> V
     K --> G
     H --> L[GitHub Pages Deployment]
     I --> L
@@ -49,28 +41,14 @@ graph TD
     *   Weekly contribution heatmap and per-repo commit timeline for the frontend activity panels.
     *   Language mix by repository size.
 
-### 2. AI Enhancer (`.github/scripts/enhance.js` + `.github/scripts/ai/client.js`)
+### 2. Career Spine (`data/career-spine.json`)
 
-*   **Role**: The proposal stage. It asks an AI provider for per-section rewrites of the professional summary and experience/project descriptions, bounded by the collected evidence. `ai/client.js` is a provider-neutral chat client (no SDKs) supporting `openrouter` (CI default, model `deepseek/deepseek-v4-flash`), `ollama` (local), and `gemini`.
-*   **Inputs**: `base-cv.json`, `activity-summary.json`, mined narratives, an AI provider API key (`OPENROUTER_API_KEY`, `GEMINI_API_KEY`, or `OLLAMA_HOST`).
-*   **Outputs**: `ai-enhancements.json` — **proposals only** with an explicit status (SUCCESS / SKIPPED / FAILED), never rendered directly and never touching `base-cv.json`.
-*   **Key Functionalities**:
-    *   Evidence-bounded prompts with measured token usage (no estimates).
-    *   Per-section verdicts (`improved` / unchanged) with rationale.
-    *   Reports SKIPPED when no provider is configured, so the pipeline can still deploy curated content.
+*   **Role**: The canonical, machine-readable registry of career claims. Each claim carries an id, a status (VERIFIED / QUALIFIED / RETIRED / UNRESOLVED), evidence references and a last-verified date.
+*   **Inputs**: reviewed candidate evidence (primarily `adrianwedd/job-search` `qa/spine-candidates/`) plus primary records.
+*   **Outputs**: the authority that `base-cv.json`, `content-guardian.js` and `tests/career-spine.test.js` are checked against.
+*   **Retired**: the AI proposal stage (`enhance.js`, `verify-proposals.js`, `ai/client.js`) was removed on 2026-12-07; nothing generates prose. See `docs/retired-ai-enhancement.md`.
 
-### 3. Proposal Verifier (`.github/scripts/verify-proposals.js`)
-
-*   **Role**: The gatekeeper between AI output and the CV. Rejecting every proposal is a healthy outcome — the previous good version always beats a worse rewrite.
-*   **Inputs**: `ai-enhancements.json`, `base-cv.json`, and the evidence corpus (`activity-summary.json`, `github-activity.json`, `data/narratives/`, `data/intelligence/`).
-*   **Outputs**: An updated `base-cv.json` (accepted proposals applied) and `proposal-review.json` (per-proposal verdicts).
-*   **Key Functionalities**:
-    *   Quantity guard: rejects numbers/claims unsupported by the evidence corpus.
-    *   Credential guard: rejects newly invented certifications or credentials.
-    *   Beige guard: rejects corporate filler and meta-commentary.
-    *   Size guard: rejects drastic length changes.
-
-### 4. CV Generator (`.github/scripts/cv-generator.js`)
+### 3. CV Generator (`.github/scripts/cv-generator.js`)
 
 *   **Role**: The presentation layer orchestrator. It compiles the verified data sources into the consumable CV formats.
 *   **Inputs**: `base-cv.json`, `activity-summary.json`, `github-activity.json`.
@@ -84,22 +62,22 @@ graph TD
     *   Sitemap, robots.txt, and web manifest generation.
     *   PDF generation using Puppeteer.
 
-### 5. Frontend (Web UI) (`assets/script.js`, `index.html`, `assets/styles.css`)
+### 4. Frontend (Web UI) (`assets/script.js`, `index.html`, `assets/styles.css`)
 
 *   **Role**: The interactive digital storefront of the CV. It provides a responsive and engaging user experience.
 *   **Technologies**: HTML5, CSS3, JavaScript (ES6+).
 *   **Key Functionalities**:
-    *   Dynamic loading of CV content from `base-cv.json` (inlined as `window.__CV_DATA__` in production builds) — the frontend does not call `api.github.com` and does not read `ai-enhancements.json`.
+    *   Dynamic loading of CV content from `base-cv.json` (inlined as `window.__CV_DATA__` in production builds) — the frontend does not call `api.github.com` and reads no generated content.
     *   Activity panels rendered by `assets/activity-viz.js` from `github-activity.json`.
     *   Smooth navigation between sections.
     *   Dark/light theme switching.
 
-### 6. GitHub Actions (`.github/workflows/`)
+### 5. GitHub Actions (`.github/workflows/`)
 
 *   **Role**: The automated project manager. These workflows orchestrate the entire CI/CD pipeline, ensuring continuous integration, analysis, enhancement, and deployment.
 *   **Key Workflows**:
-    *   `cv-enhancement.yml`: Main pipeline for CV enhancement, generation, and deployment (weekly Mondays 21:00 UTC, on evidence dispatch, or manual).
-    *   `activity-tracker.yml`: Daily GitHub activity evidence collection; commits only on material change and triggers the enhancement pipeline via `repository_dispatch`.
+    *   `cv-enhancement.yml`: main pipeline for validation, generation and publication (weekly Mondays 21:00 UTC, on evidence dispatch, or manual).
+    *   `activity-tracker.yml`: daily GitHub activity evidence collection; commits only on material change and triggers the CV pipeline via `repository_dispatch`.
 *   **Key Functionalities**:
     *   Scheduled and manual triggering of processes.
     *   Dependency management and caching.
@@ -114,12 +92,10 @@ Data flows through the system in a well-defined pipeline, ensuring that each sta
 
 1.  **GitHub Activity -> Activity Collector**: Raw cross-repo GitHub activity is pulled by `activity-collector.js`.
 2.  **Activity Collector -> Evidence**: The collector outputs `github-activity.json` (full evidence snapshot) and `activity-summary.json` (compact summary).
-3.  **Base CV Data + Evidence -> AI Enhancer**: The curated `base-cv.json` and the collected evidence are fed into `enhance.js`.
-4.  **AI Enhancer -> Proposals**: `enhance.js` writes per-section proposals to `ai-enhancements.json` — never applied directly.
-5.  **Proposals + Evidence -> Verifier -> Base CV Data**: `verify-proposals.js` checks each proposal against the evidence corpus, applies only the accepted ones to `base-cv.json`, and records verdicts in `proposal-review.json`.
-6.  **Base CV Data + Evidence -> CV Generator -> Output Formats**: `cv-generator.js` produces the final CV assets: `index.html`, `adrian-wedd-cv.pdf`, and `adrian-wedd-cv-short.pdf`.
-7.  **Output Formats -> GitHub Pages Deployment**: The generated assets are committed back to `main`, which GitHub Pages serves.
-8.  **GitHub Actions**: Orchestrates all these steps, from data collection to deployment, and commits updated data back to the repository, closing the loop for continuous integration.
+3.  **Curated content -> Career Spine -> Base CV Data**: reviewed claims are recorded in `career-spine.json` with evidence, then projected into `base-cv.json` by human edit.
+4.  **Base CV Data + Evidence -> CV Generator -> Output Formats**: `cv-generator.js` produces the final CV assets: `index.html`, `adrian-wedd-cv.pdf`, and `adrian-wedd-cv-short.pdf`.
+5.  **Output Formats -> GitHub Pages Deployment**: The generated assets are committed back to `main`, which GitHub Pages serves.
+6.  **GitHub Actions**: Orchestrates all these steps, from data collection to deployment, and commits updated data back to the repository, closing the loop for continuous integration.
 
 ### 7. Python Utilities (`src/python/`)
 
@@ -133,7 +109,7 @@ This set of Python modules is **experimental and not yet integrated** into the r
 ## Technology Stack
 
 *   **Primary Languages**: JavaScript (Node.js), Shell Scripting (Bash). (Python exists under `src/python/` but is experimental and not wired into the running system.)
-*   **AI/ML**: Provider-neutral chat client (`.github/scripts/ai/client.js`): OpenRouter (default, `deepseek/deepseek-v4-flash`), Ollama (local), or Gemini. (The earlier Anthropic Claude API integration was retired.)
+*   **No AI at runtime**: this repository makes no model calls. The former provider-neutral client and proposal stage were removed on 2026-12-07 (`docs/retired-ai-enhancement.md`).
 *   **Web Technologies**: HTML5, CSS3.
 *   **Frontend Frameworks/Libraries**: None (Vanilla JavaScript, ES modules).
 *   **Build/Automation**: npm, GitHub Actions.
