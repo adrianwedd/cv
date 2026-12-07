@@ -29,14 +29,29 @@
     return Math.floor(Date.now() / 1000);
   }
 
-  function readCookie() {
+  // The same decision can exist twice on this host: the shared .adrianwedd.com
+  // cookie written by either property, and a host-only fallback written here
+  // when the shared one cannot be set. Read every copy and take the newest, so
+  // a stale local copy can never shadow a fresher shared decision.
+  function readCookieStates() {
     var pairs = document.cookie ? document.cookie.split('; ') : [];
+    var states = [];
     for (var i = 0; i < pairs.length; i++) {
       var index = pairs[i].indexOf('=');
       if (index === -1) continue;
-      if (pairs[i].slice(0, index) === COOKIE_NAME) return pairs[i].slice(index + 1);
+      if (pairs[i].slice(0, index) !== COOKIE_NAME) continue;
+      var parsed = decodeState(pairs[i].slice(index + 1));
+      if (parsed) states.push(parsed);
     }
-    return null;
+    return states;
+  }
+
+  function newestOf(states) {
+    var best = null;
+    for (var i = 0; i < states.length; i++) {
+      if (!best || states[i].timestamp > best.timestamp) best = states[i];
+    }
+    return best;
   }
 
   function encodeState(state) {
@@ -60,14 +75,15 @@
         legacy: false
       };
     }
-    // Legacy main-site cookie: letters for the granted categories, no version.
+    // Legacy main-site cookie: letters for the granted categories, no version
+    // and no date. Undated, so it always loses to a dated decision.
     var legacy = /^[adp]{0,3}$/.exec(raw);
     if (legacy) {
       return {
         analytics: raw.indexOf('a') !== -1,
         advertising: raw.indexOf('d') !== -1,
         personalisation: raw.indexOf('p') !== -1,
-        timestamp: Date.now(),
+        timestamp: 0,
         legacy: true
       };
     }
@@ -75,18 +91,21 @@
   }
 
   function state() {
-    return decodeState(readCookie());
+    return newestOf(readCookieStates());
   }
 
   function writeCookie(value) {
     var secure = location.protocol === 'https:' ? '; Secure' : '';
-    var shared = COOKIE_NAME + '=' + value + '; path=/; domain=' + COOKIE_DOMAIN +
-      '; max-age=' + COOKIE_MAX_AGE + '; SameSite=Lax' + secure;
-    document.cookie = shared;
-    // Also write host-only and clear any host-only leftovers so a single
-    // decision is represented once, not as two competing cookies.
-    document.cookie = COOKIE_NAME + '=' + value + '; path=/; max-age=' + COOKIE_MAX_AGE +
+    var hostOnly = COOKIE_NAME + '=' + value + '; path=/; max-age=' + COOKIE_MAX_AGE +
       '; SameSite=Lax' + secure;
+    document.cookie = COOKIE_NAME + '=' + value + '; path=/; domain=' + COOKIE_DOMAIN +
+      '; max-age=' + COOKIE_MAX_AGE + '; SameSite=Lax' + secure;
+
+    // Fall back to a host-only cookie only when the shared one did not stick
+    // (e.g. domain mismatch on a preview host). Writing both unconditionally
+    // would leave two copies of one decision on this host.
+    var written = document.cookie.indexOf(COOKIE_NAME + '=' + value) !== -1;
+    if (!written) document.cookie = hostOnly;
   }
 
   function clearCookie() {
@@ -250,7 +269,10 @@
     isGranted: function() {
       var current = state();
       return !!(current && current.analytics);
-    }
+    },
+    // Exposed for the browser tests: the decision rules are arithmetic, not UI.
+    decode: decodeState,
+    newest: newestOf
   };
 
   if (document.readyState === 'loading') {
