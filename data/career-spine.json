@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "title": "Canonical career spine — Adrian Wedd",
   "purpose": "The smallest machine-readable export of verified career facts. This repo (adrianwedd/cv) owns canonical facts: employment dates, roles, durable achievements, technologies actually used, project facts, stable metrics. Downstream consumers (adrianwedd/job-search) snapshot this file explicitly, record the source commit, and must not contradict it silently. Role-specific prose may EXTEND these claims only with its own evidence; it never rewrites them.",
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-07",
   "statuses": {
     "verified": "Documented evidence exists (employment records, repo history, published data, or explicit confirmation by Adrian recorded in a QA trail).",
     "qualified": "True with the stated bounds; do not restate more broadly than the claim text.",
@@ -67,8 +67,22 @@
       "category": "employment",
       "status": "qualified",
       "claim": "Actions Unit — Communications & Logistics Coordinator, Greenpeace Australia Pacific, 2010 – 2012 (paid role).",
-      "qualification": "Any longer association (e.g. volunteer involvement pre-2010) is UNRESOLVED (see unres.greenpeace-tenure); never claim 'thirteen years at Greenpeace'.",
-      "evidence": ["employment records (cv data/protected-content.json)"]
+      "qualification": "The paid employment period is 2010 – 2012. A longer unpaid volunteer and activist association is separate and must never be presented as employment tenure or as one continuous dated span; see exp.greenpeace.volunteer. Never claim 'thirteen years at Greenpeace'.",
+      "evidence": ["employment records (cv data/protected-content.json)"],
+      "last_verified": "2026-12-07"
+    },
+    {
+      "id": "exp.greenpeace.volunteer",
+      "category": "experience-aggregate",
+      "status": "qualified",
+      "claim": "Unpaid volunteer and activist association with Greenpeace Australia Pacific, separate from the paid 2010 – 2012 role, including direct actions documented in 2009.",
+      "qualification": "Self-reported in a published first-person essay describing fifteen years of work and volunteering; only the 2009 actions are independently dated (Hazelwood, May 2009; Sydney Opera House sail, December 2009). No start or end date is established, so no continuous dated span may be asserted, and this must always be presented as volunteering rather than employment.",
+      "evidence": [
+        "Published first-person essay, adrianwedd.com/blog/you-cant-protest-if-nobody-is-inconvenienced (self-reported)",
+        "ABC News 2009-07-16 (Hazelwood trespass charges) and 2009-12-15 (Opera House banner) — the actions are reported; the association's duration is not",
+        "Explicit operator ruling, 2026-12-07 (issue adrianwedd/cv#411)"
+      ],
+      "last_verified": "2026-12-07"
     },
     {
       "id": "emp.freelance.start",
@@ -483,10 +497,12 @@
     },
     {
       "id": "unres.greenpeace-tenure",
-      "category": "unresolved",
-      "status": "unresolved",
-      "claim": "UNRESOLVED: length of Greenpeace association beyond the paid 2010–2012 role ('thirteen years' appeared in one package; QA finding C8 2026-04-28, never answered). Needs Adrian to rule on volunteer vs paid distinction.",
-      "last_verified": "2026-08-25"
+      "category": "employment",
+      "status": "qualified",
+      "claim": "RESOLVED 2026-12-07: the longer Greenpeace association is unpaid volunteering, kept distinct from the paid 2010 – 2012 role, with no invented or collapsed dates.",
+      "qualification": "The 'thirteen years' figure that appeared in one package (QA finding C8, 2026-04-28) stays retired. Public wording must state the paid role and the volunteer association separately; see emp.greenpeace and exp.greenpeace.volunteer.",
+      "evidence": ["Explicit operator ruling, 2026-12-07 (issue adrianwedd/cv#411)"],
+      "last_verified": "2026-12-07"
     },
     {
       "id": "unres.homes-ai-builds",
