@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-06T20:05:28.453Z",
+  "generated_at": "2026-12-11T20:07:15.289Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 203,
-    "commit_contributions_9mo": 8090,
-    "active_repositories": 12,
+    "total_commits": 196,
+    "commit_contributions_9mo": 7752,
+    "active_repositories": 11,
     "total_repositories": 287,
     "total_stars": 101,
     "tracking_status": "active"
@@ -12,15 +12,15 @@
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 4145
+      "commits": 3946
     },
     {
       "name": "failure-first",
-      "commits": 1492
+      "commits": 1369
     },
     {
       "name": "adrianwedd.com",
-      "commits": 1330
+      "commits": 1308
     },
     {
       "name": "afterwords",
@@ -40,7 +40,7 @@
     },
     {
       "name": "cv",
-      "commits": 35
+      "commits": 41
     },
     {
       "name": "ADHDo",
@@ -113,30 +113,20 @@
   ],
   "commit_timeline": [
     {
-      "week": "2026-11-29",
-      "repos": {
-        "status": 9,
-        "failure-first": 12,
-        "cv": 4,
-        "adrianwedd.com": 6,
-        "twitb-status": 6,
-        "adrianwedd": 2,
-        "afterwords": 4
-      }
-    },
-    {
       "week": "2026-12-06",
       "repos": {
-        "adrianwedd.com": 2,
-        "status": 1
+        "adrianwedd.com": 41,
+        "status": 8,
+        "failure-first": 2,
+        "twitb-status": 4
       }
     }
   ],
   "languages": {
-    "JSON": 164227,
-    "TypeScript": 1892649,
-    "Markdown": 862545,
-    "JavaScript": 175990,
+    "JSON": 164300,
+    "TypeScript": 1893907,
+    "JavaScript": 174042,
+    "Markdown": 886321,
     "Python": 10676043,
     "HTML": 530710,
     "Astro": 1370,
@@ -151,12 +141,8 @@
   },
   "heatmap": [
     {
-      "date": "2026-03-08",
-      "count": 808
-    },
-    {
       "date": "2026-03-15",
-      "count": 1225
+      "count": 945
     },
     {
       "date": "2026-03-22",
@@ -304,11 +290,11 @@
     },
     {
       "date": "2026-11-29",
-      "count": 1064
+      "count": 1066
     },
     {
       "date": "2026-12-06",
-      "count": 324
+      "count": 2179
     }
   ],
   "repositories": [
@@ -316,29 +302,43 @@
       "name": "failurefirst-status",
       "description": "Status page for failurefirst.org — powered by Upptime",
       "language": "JSON",
-      "last_push": "2026-12-06",
+      "last_push": "2026-12-11",
       "stars": 0
     },
     {
       "name": "adrianwedd.com",
       "description": "adrianwedd.com — living workshop",
       "language": "TypeScript",
-      "last_push": "2026-12-06",
-      "stars": 0
-    },
-    {
-      "name": "status",
-      "description": "Status page and uptime monitoring for adrianwedd.com and related services",
-      "language": "Markdown",
-      "last_push": "2026-12-06",
+      "last_push": "2026-12-11",
       "stars": 0
     },
     {
       "name": "adrianwedd",
       "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
       "language": "JavaScript",
-      "last_push": "2026-12-06",
+      "last_push": "2026-12-11",
       "stars": 0
+    },
+    {
+      "name": "status",
+      "description": "Status page and uptime monitoring for adrianwedd.com and related services",
+      "language": "Markdown",
+      "last_push": "2026-12-11",
+      "stars": 0
+    },
+    {
+      "name": "twitb-status",
+      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
+      "language": "Markdown",
+      "last_push": "2026-12-11",
+      "stars": 0
+    },
+    {
+      "name": "cv",
+      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
+      "language": "JavaScript",
+      "last_push": "2026-12-07",
+      "stars": 4
     },
     {
       "name": "afterwords",
@@ -346,20 +346,6 @@
       "language": "Python",
       "last_push": "2026-12-06",
       "stars": 2
-    },
-    {
-      "name": "twitb-status",
-      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
-      "language": "Markdown",
-      "last_push": "2026-12-06",
-      "stars": 0
-    },
-    {
-      "name": "cv",
-      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
-      "language": "JavaScript",
-      "last_push": "2026-12-04",
-      "stars": 4
     },
     {
       "name": "hermes-agent",
@@ -387,13 +373,6 @@
       "description": "Research portfolio on why organisations fail to act on known, demonstrated risks: canonical essay, dependency-ordered research backlog, codebook, and agent-assistance audit trail.",
       "language": "Astro",
       "last_push": "2026-11-13",
-      "stars": 0
-    },
-    {
-      "name": "jailbreaks",
-      "description": "LIST OF ALL MY JAILBREAKS",
-      "language": null,
-      "last_push": "2026-11-11",
       "stars": 0
     }
   ]
