@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-11T20:07:15.289Z",
+  "generated_at": "2026-12-16T20:04:46.253Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 196,
-    "commit_contributions_9mo": 7752,
-    "active_repositories": 11,
+    "total_commits": 193,
+    "commit_contributions_9mo": 7313,
+    "active_repositories": 9,
     "total_repositories": 287,
-    "total_stars": 101,
+    "total_stars": 102,
     "tracking_status": "active"
   },
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 3946
+      "commits": 3726
     },
     {
       "name": "failure-first",
-      "commits": 1369
+      "commits": 1279
     },
     {
       "name": "adrianwedd.com",
-      "commits": 1308
+      "commits": 1180
     },
     {
       "name": "afterwords",
@@ -87,11 +87,11 @@
       "commits": 8
     },
     {
-      "name": "adrianwedd",
-      "commits": 7
+      "name": "homelab-scripts",
+      "commits": 6
     },
     {
-      "name": "homelab-scripts",
+      "name": "adrianwedd",
       "commits": 6
     },
     {
@@ -115,21 +115,27 @@
     {
       "week": "2026-12-06",
       "repos": {
-        "adrianwedd.com": 41,
-        "status": 8,
-        "failure-first": 2,
-        "twitb-status": 4
+        "twitb-status": 1,
+        "status": 4,
+        "adrianwedd.com": 2
+      }
+    },
+    {
+      "week": "2026-12-13",
+      "repos": {
+        "status": 12,
+        "twitb-status": 7
       }
     }
   ],
   "languages": {
-    "JSON": 164300,
-    "TypeScript": 1893907,
-    "JavaScript": 174042,
-    "Markdown": 886321,
-    "Python": 10676043,
-    "HTML": 530710,
+    "JSON": 164274,
+    "Markdown": 909597,
+    "JavaScript": 174060,
     "Astro": 1370,
+    "Python": 10676046,
+    "TypeScript": 1894312,
+    "HTML": 530710,
     "Swift": 376,
     "Java": 41939,
     "Jupyter Notebook": 134347,
@@ -142,7 +148,7 @@
   "heatmap": [
     {
       "date": "2026-03-15",
-      "count": 945
+      "count": 78
     },
     {
       "date": "2026-03-22",
@@ -290,11 +296,15 @@
     },
     {
       "date": "2026-11-29",
-      "count": 1066
+      "count": 1067
     },
     {
       "date": "2026-12-06",
-      "count": 2179
+      "count": 2275
+    },
+    {
+      "date": "2026-12-13",
+      "count": 471
     }
   ],
   "repositories": [
@@ -302,77 +312,63 @@
       "name": "failurefirst-status",
       "description": "Status page for failurefirst.org — powered by Upptime",
       "language": "JSON",
-      "last_push": "2026-12-11",
-      "stars": 0
-    },
-    {
-      "name": "adrianwedd.com",
-      "description": "adrianwedd.com — living workshop",
-      "language": "TypeScript",
-      "last_push": "2026-12-11",
-      "stars": 0
-    },
-    {
-      "name": "adrianwedd",
-      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
-      "language": "JavaScript",
-      "last_push": "2026-12-11",
+      "last_push": "2026-12-16",
       "stars": 0
     },
     {
       "name": "status",
       "description": "Status page and uptime monitoring for adrianwedd.com and related services",
       "language": "Markdown",
-      "last_push": "2026-12-11",
+      "last_push": "2026-12-16",
+      "stars": 0
+    },
+    {
+      "name": "adrianwedd",
+      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
+      "language": "JavaScript",
+      "last_push": "2026-12-16",
       "stars": 0
     },
     {
       "name": "twitb-status",
       "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
       "language": "Markdown",
-      "last_push": "2026-12-11",
+      "last_push": "2026-12-16",
+      "stars": 0
+    },
+    {
+      "name": "why-demonstrated-risk-is-ignored",
+      "description": "Research portfolio on why organisations fail to act on known, demonstrated risks: canonical essay, dependency-ordered research backlog, codebook, and agent-assistance audit trail.",
+      "language": "Astro",
+      "last_push": "2026-12-14",
+      "stars": 0
+    },
+    {
+      "name": "afterwords",
+      "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
+      "language": "Python",
+      "last_push": "2026-12-12",
+      "stars": 2
+    },
+    {
+      "name": "adrianwedd.com",
+      "description": "adrianwedd.com — living workshop",
+      "language": "TypeScript",
+      "last_push": "2026-12-12",
       "stars": 0
     },
     {
       "name": "cv",
       "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
       "language": "JavaScript",
-      "last_push": "2026-12-07",
+      "last_push": "2026-12-11",
       "stars": 4
-    },
-    {
-      "name": "afterwords",
-      "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
-      "language": "Python",
-      "last_push": "2026-12-06",
-      "stars": 2
     },
     {
       "name": "hermes-agent",
       "description": "The agent that grows with you",
       "language": "Python",
       "last_push": "2026-12-02",
-      "stars": 0
-    },
-    {
-      "name": "TEL3SIS",
-      "description": "Telephony-Linked Embedded LLM System for Interactive Support",
-      "language": "HTML",
-      "last_push": "2026-11-16",
-      "stars": 0
-    },
-    {
-      "name": "spark",
-      "description": "SPARK — a Claude-powered robot companion for a neurodivergent kid. Built on SunFounder PiCar-X + Raspberry Pi.",
-      "language": "Python",
-      "last_push": "2026-11-16",
-      "stars": 8
-    },
-    {
-      "name": "why-demonstrated-risk-is-ignored",
-      "description": "Research portfolio on why organisations fail to act on known, demonstrated risks: canonical essay, dependency-ordered research backlog, codebook, and agent-assistance audit trail.",
-      "language": "Astro",
-      "last_push": "2026-11-13",
       "stars": 0
     }
   ]
