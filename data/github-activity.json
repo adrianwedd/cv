@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-16T20:04:46.253Z",
+  "generated_at": "2026-12-22T20:05:32.110Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 193,
-    "commit_contributions_9mo": 7313,
-    "active_repositories": 9,
+    "total_commits": 197,
+    "commit_contributions_9mo": 6592,
+    "active_repositories": 10,
     "total_repositories": 287,
-    "total_stars": 102,
+    "total_stars": 105,
     "tracking_status": "active"
   },
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 3726
-    },
-    {
-      "name": "failure-first",
-      "commits": 1279
+      "commits": 3404
     },
     {
       "name": "adrianwedd.com",
-      "commits": 1180
+      "commits": 1115
+    },
+    {
+      "name": "failure-first",
+      "commits": 1033
     },
     {
       "name": "afterwords",
-      "commits": 608
+      "commits": 553
     },
     {
       "name": "afterwords-app",
@@ -32,7 +32,7 @@
     },
     {
       "name": "lunar_tools_prototypes",
-      "commits": 86
+      "commits": 65
     },
     {
       "name": "clawdcraft",
@@ -47,11 +47,11 @@
       "commits": 31
     },
     {
-      "name": "status",
+      "name": "ModelAtlas",
       "commits": 26
     },
     {
-      "name": "ModelAtlas",
+      "name": "status",
       "commits": 26
     },
     {
@@ -61,10 +61,6 @@
     {
       "name": "Agentic-Index",
       "commits": 19
-    },
-    {
-      "name": "afterglow-engine",
-      "commits": 12
     },
     {
       "name": "squishmallowdex",
@@ -79,19 +75,19 @@
       "commits": 9
     },
     {
-      "name": "twitb-status",
-      "commits": 8
-    },
-    {
       "name": "failurefirst-status",
       "commits": 8
     },
     {
-      "name": "homelab-scripts",
-      "commits": 6
+      "name": "twitb-status",
+      "commits": 8
     },
     {
       "name": "adrianwedd",
+      "commits": 6
+    },
+    {
+      "name": "homelab-scripts",
       "commits": 6
     },
     {
@@ -109,33 +105,39 @@
     {
       "name": "book.adrianwedd.com",
       "commits": 2
+    },
+    {
+      "name": "why-demonstrated-risk-is-ignored",
+      "commits": 1
     }
   ],
   "commit_timeline": [
     {
-      "week": "2026-12-06",
+      "week": "2026-12-13",
       "repos": {
-        "twitb-status": 1,
-        "status": 4,
-        "adrianwedd.com": 2
+        "failure-first": 3,
+        "status": 10,
+        "twitb-status": 8
       }
     },
     {
-      "week": "2026-12-13",
+      "week": "2026-12-20",
       "repos": {
-        "status": 12,
-        "twitb-status": 7
+        "twitb-status": 5,
+        "failure-first": 3,
+        "adrianwedd.com": 5,
+        "status": 3
       }
     }
   ],
   "languages": {
-    "JSON": 164274,
-    "Markdown": 909597,
-    "JavaScript": 174060,
+    "JSON": 164363,
+    "JavaScript": 174308,
+    "HTML": 530720,
+    "Markdown": 935310,
+    "TypeScript": 1894868,
     "Astro": 1370,
     "Python": 10676046,
-    "TypeScript": 1894312,
-    "HTML": 530710,
     "Swift": 376,
     "Java": 41939,
     "Jupyter Notebook": 134347,
@@ -147,12 +149,8 @@
   },
   "heatmap": [
     {
-      "date": "2026-03-15",
-      "count": 78
-    },
-    {
       "date": "2026-03-22",
-      "count": 2256
+      "count": 463
     },
     {
       "date": "2026-03-29",
@@ -296,15 +294,19 @@
     },
     {
       "date": "2026-11-29",
-      "count": 1067
+      "count": 1158
     },
     {
       "date": "2026-12-06",
-      "count": 2275
+      "count": 2282
     },
     {
       "date": "2026-12-13",
-      "count": 471
+      "count": 874
+    },
+    {
+      "date": "2026-12-20",
+      "count": 417
     }
   ],
   "repositories": [
@@ -312,29 +314,50 @@
       "name": "failurefirst-status",
       "description": "Status page for failurefirst.org — powered by Upptime",
       "language": "JSON",
-      "last_push": "2026-12-16",
-      "stars": 0
-    },
-    {
-      "name": "status",
-      "description": "Status page and uptime monitoring for adrianwedd.com and related services",
-      "language": "Markdown",
-      "last_push": "2026-12-16",
+      "last_push": "2026-12-22",
       "stars": 0
     },
     {
       "name": "adrianwedd",
       "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
       "language": "JavaScript",
-      "last_push": "2026-12-16",
+      "last_push": "2026-12-22",
+      "stars": 0
+    },
+    {
+      "name": "TEL3SIS",
+      "description": "Telephony-Linked Embedded LLM System for Interactive Support",
+      "language": "HTML",
+      "last_push": "2026-12-22",
+      "stars": 0
+    },
+    {
+      "name": "status",
+      "description": "Status page and uptime monitoring for adrianwedd.com and related services",
+      "language": "Markdown",
+      "last_push": "2026-12-22",
       "stars": 0
     },
     {
       "name": "twitb-status",
       "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
       "language": "Markdown",
-      "last_push": "2026-12-16",
+      "last_push": "2026-12-22",
       "stars": 0
+    },
+    {
+      "name": "adrianwedd.com",
+      "description": "adrianwedd.com — living workshop",
+      "language": "TypeScript",
+      "last_push": "2026-12-20",
+      "stars": 0
+    },
+    {
+      "name": "cv",
+      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
+      "language": "JavaScript",
+      "last_push": "2026-12-16",
+      "stars": 4
     },
     {
       "name": "why-demonstrated-risk-is-ignored",
@@ -349,20 +372,6 @@
       "language": "Python",
       "last_push": "2026-12-12",
       "stars": 2
-    },
-    {
-      "name": "adrianwedd.com",
-      "description": "adrianwedd.com — living workshop",
-      "language": "TypeScript",
-      "last_push": "2026-12-12",
-      "stars": 0
-    },
-    {
-      "name": "cv",
-      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
-      "language": "JavaScript",
-      "last_push": "2026-12-11",
-      "stars": 4
     },
     {
       "name": "hermes-agent",
