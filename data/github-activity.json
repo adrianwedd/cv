@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T20:05:32.110Z",
+  "generated_at": "2026-12-23T20:05:41.652Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 197,
-    "commit_contributions_9mo": 6592,
-    "active_repositories": 10,
+    "total_commits": 182,
+    "commit_contributions_9mo": 6462,
+    "active_repositories": 11,
     "total_repositories": 287,
     "total_stars": 105,
     "tracking_status": "active"
@@ -12,23 +12,23 @@
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 3404
+      "commits": 3357
     },
     {
       "name": "adrianwedd.com",
-      "commits": 1115
+      "commits": 1048
     },
     {
       "name": "failure-first",
-      "commits": 1033
+      "commits": 1018
     },
     {
       "name": "afterwords",
-      "commits": 553
+      "commits": 549
     },
     {
       "name": "afterwords-app",
-      "commits": 134
+      "commits": 137
     },
     {
       "name": "lunar_tools_prototypes",
@@ -115,30 +115,30 @@
     {
       "week": "2026-12-13",
       "repos": {
-        "failure-first": 3,
-        "status": 10,
-        "twitb-status": 8
+        "failure-first": 2,
+        "status": 3,
+        "twitb-status": 1
       }
     },
     {
       "week": "2026-12-20",
       "repos": {
-        "twitb-status": 5,
+        "status": 6,
+        "twitb-status": 7,
         "failure-first": 3,
-        "adrianwedd.com": 5,
-        "status": 3
+        "adrianwedd.com": 5
       }
     }
   ],
   "languages": {
-    "JSON": 164363,
-    "JavaScript": 174308,
-    "HTML": 530720,
-    "Markdown": 935310,
-    "TypeScript": 1894868,
+    "TypeScript": 1897330,
+    "JSON": 164377,
+    "HTML": 530726,
+    "Swift": 378,
+    "Python": 10676053,
+    "JavaScript": 174321,
+    "Markdown": 940047,
     "Astro": 1370,
-    "Python": 10676046,
-    "Swift": 376,
     "Java": 41939,
     "Jupyter Notebook": 134347,
     "Shell": 3055,
@@ -150,7 +150,7 @@
   "heatmap": [
     {
       "date": "2026-03-22",
-      "count": 463
+      "count": 279
     },
     {
       "date": "2026-03-29",
@@ -238,11 +238,11 @@
     },
     {
       "date": "2026-08-23",
-      "count": 816
+      "count": 820
     },
     {
       "date": "2026-08-30",
-      "count": 249
+      "count": 252
     },
     {
       "date": "2026-09-06",
@@ -306,57 +306,71 @@
     },
     {
       "date": "2026-12-20",
-      "count": 417
+      "count": 685
     }
   ],
   "repositories": [
     {
-      "name": "failurefirst-status",
-      "description": "Status page for failurefirst.org — powered by Upptime",
-      "language": "JSON",
-      "last_push": "2026-12-22",
+      "name": "adrianwedd.com",
+      "description": "adrianwedd.com — living workshop",
+      "language": "TypeScript",
+      "last_push": "2026-12-23",
       "stars": 0
     },
     {
-      "name": "adrianwedd",
-      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
-      "language": "JavaScript",
-      "last_push": "2026-12-22",
+      "name": "failurefirst-status",
+      "description": "Status page for failurefirst.org — powered by Upptime",
+      "language": "JSON",
+      "last_push": "2026-12-23",
       "stars": 0
     },
     {
       "name": "TEL3SIS",
       "description": "Telephony-Linked Embedded LLM System for Interactive Support",
       "language": "HTML",
-      "last_push": "2026-12-22",
+      "last_push": "2026-12-23",
+      "stars": 0
+    },
+    {
+      "name": "afterwords-app",
+      "description": "Native macOS menu-bar app for the Afterwords TTS server",
+      "language": "Swift",
+      "last_push": "2026-12-23",
+      "stars": 0
+    },
+    {
+      "name": "afterwords",
+      "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
+      "language": "Python",
+      "last_push": "2026-12-23",
+      "stars": 2
+    },
+    {
+      "name": "adrianwedd",
+      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
+      "language": "JavaScript",
+      "last_push": "2026-12-23",
       "stars": 0
     },
     {
       "name": "status",
       "description": "Status page and uptime monitoring for adrianwedd.com and related services",
       "language": "Markdown",
-      "last_push": "2026-12-22",
+      "last_push": "2026-12-23",
       "stars": 0
     },
     {
       "name": "twitb-status",
       "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
       "language": "Markdown",
-      "last_push": "2026-12-22",
-      "stars": 0
-    },
-    {
-      "name": "adrianwedd.com",
-      "description": "adrianwedd.com — living workshop",
-      "language": "TypeScript",
-      "last_push": "2026-12-20",
+      "last_push": "2026-12-23",
       "stars": 0
     },
     {
       "name": "cv",
       "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
       "language": "JavaScript",
-      "last_push": "2026-12-16",
+      "last_push": "2026-12-22",
       "stars": 4
     },
     {
@@ -365,13 +379,6 @@
       "language": "Astro",
       "last_push": "2026-12-14",
       "stars": 0
-    },
-    {
-      "name": "afterwords",
-      "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
-      "language": "Python",
-      "last_push": "2026-12-12",
-      "stars": 2
     },
     {
       "name": "hermes-agent",
