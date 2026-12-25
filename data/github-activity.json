@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-23T20:05:41.652Z",
+  "generated_at": "2026-12-25T20:05:44.862Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 182,
-    "commit_contributions_9mo": 6462,
-    "active_repositories": 11,
+    "total_commits": 217,
+    "commit_contributions_9mo": 6271,
+    "active_repositories": 12,
     "total_repositories": 287,
-    "total_stars": 105,
+    "total_stars": 107,
     "tracking_status": "active"
   },
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 3357
+      "commits": 3256
     },
     {
       "name": "adrianwedd.com",
-      "commits": 1048
+      "commits": 1012
     },
     {
       "name": "failure-first",
-      "commits": 1018
+      "commits": 938
     },
     {
       "name": "afterwords",
-      "commits": 549
+      "commits": 578
     },
     {
       "name": "afterwords-app",
@@ -87,16 +87,16 @@
       "commits": 6
     },
     {
-      "name": "homelab-scripts",
-      "commits": 6
-    },
-    {
       "name": "TEL3SIS",
       "commits": 4
     },
     {
       "name": "adrianwedd.dev",
       "commits": 4
+    },
+    {
+      "name": "homelab-scripts",
+      "commits": 3
     },
     {
       "name": "before-the-words-existed",
@@ -113,31 +113,26 @@
   ],
   "commit_timeline": [
     {
-      "week": "2026-12-13",
-      "repos": {
-        "failure-first": 2,
-        "status": 3,
-        "twitb-status": 1
-      }
-    },
-    {
       "week": "2026-12-20",
       "repos": {
-        "status": 6,
-        "twitb-status": 7,
-        "failure-first": 3,
-        "adrianwedd.com": 5
+        "afterwords": 7,
+        "spark": 2,
+        "adrianwedd.com": 5,
+        "twitb-status": 3,
+        "status": 4,
+        "failure-first": 2,
+        "afterwords-app": 1
       }
     }
   ],
   "languages": {
-    "TypeScript": 1897330,
-    "JSON": 164377,
+    "JSON": 164407,
+    "Python": 10676655,
+    "JavaScript": 174559,
+    "Markdown": 949287,
+    "TypeScript": 1895902,
     "HTML": 530726,
     "Swift": 378,
-    "Python": 10676053,
-    "JavaScript": 174321,
-    "Markdown": 940047,
     "Astro": 1370,
     "Java": 41939,
     "Jupyter Notebook": 134347,
@@ -149,12 +144,8 @@
   },
   "heatmap": [
     {
-      "date": "2026-03-22",
-      "count": 279
-    },
-    {
       "date": "2026-03-29",
-      "count": 1261
+      "count": 1059
     },
     {
       "date": "2026-04-05",
@@ -294,11 +285,11 @@
     },
     {
       "date": "2026-11-29",
-      "count": 1158
+      "count": 1169
     },
     {
       "date": "2026-12-06",
-      "count": 2282
+      "count": 2321
     },
     {
       "date": "2026-12-13",
@@ -306,23 +297,65 @@
     },
     {
       "date": "2026-12-20",
-      "count": 685
+      "count": 1475
     }
   ],
   "repositories": [
     {
-      "name": "adrianwedd.com",
-      "description": "adrianwedd.com — living workshop",
-      "language": "TypeScript",
-      "last_push": "2026-12-23",
-      "stars": 0
-    },
-    {
       "name": "failurefirst-status",
       "description": "Status page for failurefirst.org — powered by Upptime",
       "language": "JSON",
-      "last_push": "2026-12-23",
+      "last_push": "2026-12-25",
       "stars": 0
+    },
+    {
+      "name": "spark",
+      "description": "SPARK — a Claude-powered robot companion for a neurodivergent kid. Built on SunFounder PiCar-X + Raspberry Pi.",
+      "language": "Python",
+      "last_push": "2026-12-25",
+      "stars": 9
+    },
+    {
+      "name": "adrianwedd",
+      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
+      "language": "JavaScript",
+      "last_push": "2026-12-25",
+      "stars": 0
+    },
+    {
+      "name": "status",
+      "description": "Status page and uptime monitoring for adrianwedd.com and related services",
+      "language": "Markdown",
+      "last_push": "2026-12-25",
+      "stars": 0
+    },
+    {
+      "name": "twitb-status",
+      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
+      "language": "Markdown",
+      "last_push": "2026-12-25",
+      "stars": 0
+    },
+    {
+      "name": "afterwords",
+      "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
+      "language": "Python",
+      "last_push": "2026-12-24",
+      "stars": 2
+    },
+    {
+      "name": "adrianwedd.com",
+      "description": "adrianwedd.com — living workshop",
+      "language": "TypeScript",
+      "last_push": "2026-12-24",
+      "stars": 0
+    },
+    {
+      "name": "cv",
+      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
+      "language": "JavaScript",
+      "last_push": "2026-12-23",
+      "stars": 4
     },
     {
       "name": "TEL3SIS",
@@ -337,41 +370,6 @@
       "language": "Swift",
       "last_push": "2026-12-23",
       "stars": 0
-    },
-    {
-      "name": "afterwords",
-      "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
-      "language": "Python",
-      "last_push": "2026-12-23",
-      "stars": 2
-    },
-    {
-      "name": "adrianwedd",
-      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
-      "language": "JavaScript",
-      "last_push": "2026-12-23",
-      "stars": 0
-    },
-    {
-      "name": "status",
-      "description": "Status page and uptime monitoring for adrianwedd.com and related services",
-      "language": "Markdown",
-      "last_push": "2026-12-23",
-      "stars": 0
-    },
-    {
-      "name": "twitb-status",
-      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
-      "language": "Markdown",
-      "last_push": "2026-12-23",
-      "stars": 0
-    },
-    {
-      "name": "cv",
-      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
-      "language": "JavaScript",
-      "last_push": "2026-12-22",
-      "stars": 4
     },
     {
       "name": "why-demonstrated-risk-is-ignored",
