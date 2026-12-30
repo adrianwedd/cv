@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-25T20:05:44.862Z",
+  "generated_at": "2026-12-30T20:05:54.457Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 217,
-    "commit_contributions_9mo": 6271,
-    "active_repositories": 12,
+    "total_commits": 246,
+    "commit_contributions_9mo": 5886,
+    "active_repositories": 14,
     "total_repositories": 287,
-    "total_stars": 107,
+    "total_stars": 108,
     "tracking_status": "active"
   },
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 3256
+      "commits": 3074
     },
     {
       "name": "adrianwedd.com",
-      "commits": 1012
+      "commits": 962
     },
     {
       "name": "failure-first",
-      "commits": 938
+      "commits": 805
     },
     {
       "name": "afterwords",
-      "commits": 578
+      "commits": 597
     },
     {
       "name": "afterwords-app",
@@ -51,10 +51,6 @@
       "commits": 26
     },
     {
-      "name": "status",
-      "commits": 26
-    },
-    {
       "name": "orbitr",
       "commits": 24
     },
@@ -63,8 +59,8 @@
       "commits": 19
     },
     {
-      "name": "squishmallowdex",
-      "commits": 12
+      "name": "status",
+      "commits": 13
     },
     {
       "name": "robotics-specs",
@@ -73,14 +69,6 @@
     {
       "name": "factory-floor-site",
       "commits": 9
-    },
-    {
-      "name": "failurefirst-status",
-      "commits": 8
-    },
-    {
-      "name": "twitb-status",
-      "commits": 8
     },
     {
       "name": "adrianwedd",
@@ -95,16 +83,24 @@
       "commits": 4
     },
     {
-      "name": "homelab-scripts",
+      "name": "squishmallowdex",
       "commits": 3
     },
     {
-      "name": "before-the-words-existed",
+      "name": "homelab-scripts",
       "commits": 3
     },
     {
       "name": "book.adrianwedd.com",
       "commits": 2
+    },
+    {
+      "name": "failurefirst-status",
+      "commits": 1
+    },
+    {
+      "name": "twitb-status",
+      "commits": 1
     },
     {
       "name": "why-demonstrated-risk-is-ignored",
@@ -113,27 +109,26 @@
   ],
   "commit_timeline": [
     {
-      "week": "2026-12-20",
+      "week": "2026-12-27",
       "repos": {
-        "afterwords": 7,
-        "spark": 2,
-        "adrianwedd.com": 5,
-        "twitb-status": 3,
-        "status": 4,
+        "adrianwedd.com": 14,
+        "status": 6,
         "failure-first": 2,
-        "afterwords-app": 1
+        "afterwords": 8,
+        "twitb-status": 3,
+        "spark": 1
       }
     }
   ],
   "languages": {
-    "JSON": 164407,
-    "Python": 10676655,
-    "JavaScript": 174559,
-    "Markdown": 949287,
-    "TypeScript": 1895902,
+    "JSON": 164421,
+    "Markdown": 972901,
+    "Python": 10676858,
+    "JavaScript": 174804,
+    "TypeScript": 1894374,
+    "Astro": 1415,
     "HTML": 530726,
     "Swift": 378,
-    "Astro": 1370,
     "Java": 41939,
     "Jupyter Notebook": 134347,
     "Shell": 3055,
@@ -145,7 +140,7 @@
   "heatmap": [
     {
       "date": "2026-03-29",
-      "count": 1059
+      "count": 153
     },
     {
       "date": "2026-04-05",
@@ -265,11 +260,11 @@
     },
     {
       "date": "2026-10-25",
-      "count": 845
+      "count": 847
     },
     {
       "date": "2026-11-01",
-      "count": 793
+      "count": 805
     },
     {
       "date": "2026-11-08",
@@ -281,7 +276,7 @@
     },
     {
       "date": "2026-11-22",
-      "count": 1181
+      "count": 1184
     },
     {
       "date": "2026-11-29",
@@ -289,7 +284,7 @@
     },
     {
       "date": "2026-12-06",
-      "count": 2321
+      "count": 2322
     },
     {
       "date": "2026-12-13",
@@ -297,7 +292,11 @@
     },
     {
       "date": "2026-12-20",
-      "count": 1475
+      "count": 1703
+    },
+    {
+      "date": "2026-12-27",
+      "count": 802
     }
   ],
   "repositories": [
@@ -305,56 +304,77 @@
       "name": "failurefirst-status",
       "description": "Status page for failurefirst.org — powered by Upptime",
       "language": "JSON",
-      "last_push": "2026-12-25",
-      "stars": 0
-    },
-    {
-      "name": "spark",
-      "description": "SPARK — a Claude-powered robot companion for a neurodivergent kid. Built on SunFounder PiCar-X + Raspberry Pi.",
-      "language": "Python",
-      "last_push": "2026-12-25",
-      "stars": 9
-    },
-    {
-      "name": "adrianwedd",
-      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
-      "language": "JavaScript",
-      "last_push": "2026-12-25",
+      "last_push": "2026-12-30",
       "stars": 0
     },
     {
       "name": "status",
       "description": "Status page and uptime monitoring for adrianwedd.com and related services",
       "language": "Markdown",
-      "last_push": "2026-12-25",
-      "stars": 0
-    },
-    {
-      "name": "twitb-status",
-      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
-      "language": "Markdown",
-      "last_push": "2026-12-25",
+      "last_push": "2026-12-30",
       "stars": 0
     },
     {
       "name": "afterwords",
       "description": "Give Claude Code a voice. Zero-shot voice cloning on Apple Silicon. Voices included.",
       "language": "Python",
-      "last_push": "2026-12-24",
+      "last_push": "2026-12-30",
       "stars": 2
+    },
+    {
+      "name": "adrianwedd",
+      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
+      "language": "JavaScript",
+      "last_push": "2026-12-30",
+      "stars": 0
     },
     {
       "name": "adrianwedd.com",
       "description": "adrianwedd.com — living workshop",
       "language": "TypeScript",
-      "last_push": "2026-12-24",
+      "last_push": "2026-12-30",
+      "stars": 0
+    },
+    {
+      "name": "spark",
+      "description": "SPARK — a Claude-powered robot companion for a neurodivergent kid. Built on SunFounder PiCar-X + Raspberry Pi.",
+      "language": "Python",
+      "last_push": "2026-12-30",
+      "stars": 9
+    },
+    {
+      "name": "twitb-status",
+      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
+      "language": "Markdown",
+      "last_push": "2026-12-30",
+      "stars": 0
+    },
+    {
+      "name": "Bluetti_ESP32_Bridge",
+      "description": "Bluetti Power Station ESP32 Bluetooth to MQTT Bridge",
+      "language": null,
+      "last_push": "2026-12-29",
+      "stars": 0
+    },
+    {
+      "name": "orbitr",
+      "description": "🎵 Multi-track polyphonic AI sequencer with concentric rings. Inspired by Playtronica's Orbita, enhanced with Meta's MusicGen for real-time sample generation.",
+      "language": "TypeScript",
+      "last_push": "2026-12-29",
+      "stars": 2
+    },
+    {
+      "name": "why-demonstrated-risk-is-ignored",
+      "description": "Research portfolio on why organisations fail to act on known, demonstrated risks: canonical essay, dependency-ordered research backlog, codebook, and agent-assistance audit trail.",
+      "language": "Astro",
+      "last_push": "2026-12-26",
       "stars": 0
     },
     {
       "name": "cv",
       "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
       "language": "JavaScript",
-      "last_push": "2026-12-23",
+      "last_push": "2026-12-25",
       "stars": 4
     },
     {
@@ -369,13 +389,6 @@
       "description": "Native macOS menu-bar app for the Afterwords TTS server",
       "language": "Swift",
       "last_push": "2026-12-23",
-      "stars": 0
-    },
-    {
-      "name": "why-demonstrated-risk-is-ignored",
-      "description": "Research portfolio on why organisations fail to act on known, demonstrated risks: canonical essay, dependency-ordered research backlog, codebook, and agent-assistance audit trail.",
-      "language": "Astro",
-      "last_push": "2026-12-14",
       "stars": 0
     },
     {
