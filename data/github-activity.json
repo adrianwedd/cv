@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-30T20:05:54.457Z",
+  "generated_at": "2027-01-01T20:05:21.128Z",
   "lookback_period_days": 30,
   "summary": {
-    "total_commits": 246,
-    "commit_contributions_9mo": 5886,
-    "active_repositories": 14,
+    "total_commits": 245,
+    "commit_contributions_9mo": 5713,
+    "active_repositories": 13,
     "total_repositories": 287,
     "total_stars": 108,
     "tracking_status": "active"
@@ -12,19 +12,19 @@
   "top_commit_repositories": [
     {
       "name": "spark",
-      "commits": 3074
+      "commits": 2955
     },
     {
       "name": "adrianwedd.com",
-      "commits": 962
+      "commits": 925
     },
     {
       "name": "failure-first",
-      "commits": 805
+      "commits": 789
     },
     {
       "name": "afterwords",
-      "commits": 597
+      "commits": 596
     },
     {
       "name": "afterwords-app",
@@ -111,21 +111,22 @@
     {
       "week": "2026-12-27",
       "repos": {
-        "adrianwedd.com": 14,
         "status": 6,
-        "failure-first": 2,
-        "afterwords": 8,
         "twitb-status": 3,
-        "spark": 1
+        "failure-first": 2,
+        "afterwords": 3,
+        "adrianwedd.com": 7,
+        "spark": 1,
+        "Bluetti_ESP32_Bridge": 1
       }
     }
   ],
   "languages": {
-    "JSON": 164421,
-    "Markdown": 972901,
+    "JSON": 164451,
+    "TypeScript": 1894968,
+    "JavaScript": 174819,
+    "Markdown": 982459,
     "Python": 10676858,
-    "JavaScript": 174804,
-    "TypeScript": 1894374,
     "Astro": 1415,
     "HTML": 530726,
     "Swift": 378,
@@ -139,12 +140,8 @@
   },
   "heatmap": [
     {
-      "date": "2026-03-29",
-      "count": 153
-    },
-    {
       "date": "2026-04-05",
-      "count": 1344
+      "count": 1037
     },
     {
       "date": "2026-04-12",
@@ -292,11 +289,11 @@
     },
     {
       "date": "2026-12-20",
-      "count": 1703
+      "count": 1708
     },
     {
       "date": "2026-12-27",
-      "count": 802
+      "count": 1148
     }
   ],
   "repositories": [
@@ -304,15 +301,43 @@
       "name": "failurefirst-status",
       "description": "Status page for failurefirst.org — powered by Upptime",
       "language": "JSON",
-      "last_push": "2026-12-30",
+      "last_push": "2027-01-01",
+      "stars": 0
+    },
+    {
+      "name": "adrianwedd.com",
+      "description": "adrianwedd.com — living workshop",
+      "language": "TypeScript",
+      "last_push": "2027-01-01",
+      "stars": 0
+    },
+    {
+      "name": "adrianwedd",
+      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
+      "language": "JavaScript",
+      "last_push": "2027-01-01",
       "stars": 0
     },
     {
       "name": "status",
       "description": "Status page and uptime monitoring for adrianwedd.com and related services",
       "language": "Markdown",
-      "last_push": "2026-12-30",
+      "last_push": "2027-01-01",
       "stars": 0
+    },
+    {
+      "name": "twitb-status",
+      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
+      "language": "Markdown",
+      "last_push": "2027-01-01",
+      "stars": 0
+    },
+    {
+      "name": "cv",
+      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
+      "language": "JavaScript",
+      "last_push": "2026-12-30",
+      "stars": 4
     },
     {
       "name": "afterwords",
@@ -322,32 +347,11 @@
       "stars": 2
     },
     {
-      "name": "adrianwedd",
-      "description": "Forensic systems architecture: instrumenting autonomy, stress-testing trust, keeping humans sovereign when inputs get strange",
-      "language": "JavaScript",
-      "last_push": "2026-12-30",
-      "stars": 0
-    },
-    {
-      "name": "adrianwedd.com",
-      "description": "adrianwedd.com — living workshop",
-      "language": "TypeScript",
-      "last_push": "2026-12-30",
-      "stars": 0
-    },
-    {
       "name": "spark",
       "description": "SPARK — a Claude-powered robot companion for a neurodivergent kid. Built on SunFounder PiCar-X + Raspberry Pi.",
       "language": "Python",
       "last_push": "2026-12-30",
       "stars": 9
-    },
-    {
-      "name": "twitb-status",
-      "description": "Status page for thiswasntinthebrochure.wtf — powered by Upptime",
-      "language": "Markdown",
-      "last_push": "2026-12-30",
-      "stars": 0
     },
     {
       "name": "Bluetti_ESP32_Bridge",
@@ -371,13 +375,6 @@
       "stars": 0
     },
     {
-      "name": "cv",
-      "description": "🤖 AI-Enhanced CV System: Intelligent resume optimization with Claude AI, automated GitHub integration, version-controlled prompt engineering, and enterprise-grade CI/CD deployment",
-      "language": "JavaScript",
-      "last_push": "2026-12-25",
-      "stars": 4
-    },
-    {
       "name": "TEL3SIS",
       "description": "Telephony-Linked Embedded LLM System for Interactive Support",
       "language": "HTML",
@@ -389,13 +386,6 @@
       "description": "Native macOS menu-bar app for the Afterwords TTS server",
       "language": "Swift",
       "last_push": "2026-12-23",
-      "stars": 0
-    },
-    {
-      "name": "hermes-agent",
-      "description": "The agent that grows with you",
-      "language": "Python",
-      "last_push": "2026-12-02",
       "stars": 0
     }
   ]
